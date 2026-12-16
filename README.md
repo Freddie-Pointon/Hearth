@@ -4,8 +4,6 @@ Code, data and hardware files for **Hearth**, my individual coursework for DESE7
 
 Freddie Pointon · MEng Design Engineering
 
-**Report:** [report/Hearth_report.pdf](report/Hearth_report.pdf) · **Video:** [YouTube](https://youtu.be/VIDEO_ID)
-
 The report holds the design decisions and results. This repository holds the evidence behind them: every test's raw data, the code that captured and analysed it, and the files needed to rebuild the hardware.
 
 ## Contents
@@ -26,7 +24,7 @@ The report holds the design decisions and results. This repository holds the evi
 
 Hearth sits in the middle of a table during a group conversation that includes someone who is hard of hearing or Deaf. Anyone who wants to speak double-taps the table in front of them with a pen. Three piezo discs, one in each of Hearth's feet, pick up the tap. The differences in when the tap reaches each disc give its direction, and a warm LED arc turns towards the speaker.
 
-Phones on the table join Hearth by scanning a QR code. When someone taps, the server works out which phone felt the tap through its motion sensors and switches to that phone's microphone. Each phone filters its own audio into a low-bandwidth tactile signal before sending it, so nothing above 500 Hz leaves the phone. The laptop plays the selected phone's signal on a haptic output, here the actuators of a PS5 DualSense controller.
+Phones on the table join Hearth by scanning a QR code. When someone taps, the server works out which phone felt the tap through its motion sensors and switches to that phone's microphone. Each phone filters its own audio into a low-bandwidth tactile signal before sending it, so nothing above 500 Hz leaves the phone. The laptop plays the selected phone's signal on HERD's Ohm Stone, a handheld voice-coil haptic aid; a PS5 DualSense controller was used as a stand-in during development.
 
 ## Data sources
 
@@ -52,7 +50,7 @@ flowchart LR
   server -- "reply: phone selected" --> bridge
   server <-- "WebSockets<br/>control, motion, tactile audio" --> phones["Phones<br/>phone.html + haptic_dsp.js"]
   server -- "WebSocket" --> dash["Dashboard<br/>dashboard.html"]
-  server --> haptic["haptic_out.py"] --> ds["DualSense<br/>actuators"]
+  server --> haptic["haptic_out.py"] --> ds["Ohm Stone<br/>(DualSense stand-in)"]
 ```
 
 The Pico sends nothing until it detects a tap, then sends one short burst per tap over USB. The bridge estimates the direction and posts it to the server. The server picks the phone and replies, and only then does the bridge move the LED, so the right microphone is already live when the speaker sees the cue. If the server doesn't answer, the LED still moves. `picolink.py` handles the USB link inside the bridge.
@@ -70,7 +68,7 @@ All code is in [`code/`](code/). Paths below are relative to it. Everything in `
 | [`phone_link/puck_bridge.py`](code/phone_link/puck_bridge.py) | Owns the Pico's port. Works out the direction of each double tap (TDOA), posts it to the server and moves the LED. Logs every session in `phone_link/logs/puck_*`. |
 | [`phone_link/server.py`](code/phone_link/server.py) | Phone-link server. Serves the dashboard, handles phones joining (QR code and session token), picks a phone from motion data, routes audio and writes event logs (`phone_link/logs/events_*.jsonl`). |
 | [`phone_link/beats.py`](code/phone_link/beats.py) | Detects the beats in speech that drive the LED glow in voice mode. |
-| [`phone_link/haptic_out.py`](code/phone_link/haptic_out.py) | Plays the selected phone's tactile signal on the DualSense actuators. |
+| [`phone_link/haptic_out.py`](code/phone_link/haptic_out.py) | Plays the selected phone's tactile signal on a sound output: the Ohm Stone, or the DualSense actuators used as a stand-in. |
 | [`phone_link/static/`](code/phone_link/static/) | `phone.html` (the phone page), `haptic_dsp.js` (the on-phone filter), `dashboard.html`, `hearth.css` and fonts. `mic.html` belongs to `mic_test.py` (see the tools below). |
 | [`analysis/common.py`](code/analysis/common.py), [`angle.py`](code/analysis/angle.py), [`double_tap.py`](code/analysis/double_tap.py) | Signal processing shared by the bridge and the tests: per-disc onset picking (`common.py`), plane-wave TDOA direction (`angle.py`) and double-tap event handling (`double_tap.py`). |
 
@@ -271,7 +269,7 @@ Full write-ups exist for 54 tests; the rest have an automatic summary (info.md) 
 ## Data and privacy
 
 - **Tap data.** Every test's raw captures are in `research/T###_*/data/` as `.npz` files, alongside the per-tap tables and plots made from them. The phone-link sessions are in `code/phone_link/logs/`, both the server's event logs and each bridge session's raw captures. Formats are described in [`research/README.md`](research/README.md).
-- **People.** Everyone who joined with a phone, me included, appears as U1, U2 and so on, with each person keeping the same pseudonym in every file. (P1–P6, P2b and F1–F3 are names of piezo discs, not people.) Browser user-agent strings, the microphone device IDs reported by the browser and tunnel URLs have been removed from the logs. Each phone keeps the random ID its browser made up for the session, so its events can be followed through a log.
+- **People.** Everyone who joined with a phone gave consent. Everyone, me included, appears as U1, U2 and so on, with each person keeping the same pseudonym in every file. (P1–P6, P2b and F1–F3 are names of piezo discs, not people.) Browser user-agent strings, the microphone device IDs reported by the browser and tunnel URLs have been removed from the logs. Each phone keeps the random ID its browser made up for the session, so its events can be followed through a log.
 - **Audio.** The phone microphone recordings are not included, because they contain other people's voices. This affects the phone-link sessions and test T100. The phones' raw motion data from the phone-link sessions is included, in `code/phone_link/recordings/session_*/U#_<id>_imu.csv`; only the audio files were left out. T100's figures and tables were regenerated from the pseudonymised data.
 - **Re-running T100.** `py code\analysis\phone_imu_sweep.py research\T100_phone_imu_sweep` redoes the motion-sensor part (`phone_response.csv`, `response_vs_angle.png`, `timing_example.png`), then stops with an error at the microphone step, because the recordings are withheld. The nearest-phone comparison (`nearest_phone.csv`) uses the microphones too, so it can't be re-run from here.
 
@@ -299,7 +297,7 @@ report/        the report PDF and build_log.md (a dated log of every working ses
 ## Links
 
 - Report: [report/Hearth_report.pdf](report/Hearth_report.pdf)
-- Video: [YouTube](https://youtu.be/VIDEO_ID)
+- Video: [YouTube](https://youtu.be/jyTSHs9HQyU)
 - Build log: [report/build_log.md](report/build_log.md)
 - Test formats and hardware configurations: [research/README.md](research/README.md)
 
@@ -309,8 +307,8 @@ This repository was put together after development finished. `code/export_repo.p
 
 ## Use of AI and earlier HERD work
 
-**AI.** I used Claude (Anthropic, through claude.ai, November–December 2026) as a copilot. It wrote the code under my direction and review, and acted as a copilot while I modelled the 3D-printed parts in CAD. It helped run and log the tests, writing the workbook entries (`entry.md`) and the build log from my data and observations. It built figures and plotting scripts, and it laid out and edited the report. All design decisions, the interpretation of results and the conclusions are my own.
+**AI.** I used Claude (Anthropic, through claude.ai, November–December 2026) as a copilot. It wrote the code under my direction and review, and acted as a copilot while I modelled the 3D-printed parts in CAD. It helped run and log the tests, writing the workbook entries (`entry.md`) and the build log from my data and observations. It ran analysis scripts on my data (including re-scoring earlier runs for the Toffee comparison) and built figures and plotting scripts. It helped draft the report's prose from my notes, results and decisions, laid it out, and reviewed the final report against the brief and marking criteria, fact-checking its numbers against my logs, checking the references and proposing corrections, rewrites and cuts, each of which I reviewed and approved. All design decisions, the interpretation of results and the conclusions are my own, and I have checked and edited all AI-assisted text.
 
-**Earlier HERD work.** Hearth builds on two pieces of work by HERD, a startup I co-founded, from before this module. The Ohm Stone's speech-to-vibration filter (I helped build it last year) is reimplemented in `phone_link/static/haptic_dsp.js`, using the stone firmware's filter coefficients, noise gate and gain. `phone_link/haptic_out.py` drives the DualSense actuators the same way as HERD's DualSense test rig. Neither the stone's firmware nor the rig's code is included here. Everything else in this repository was designed and built for this module.
+**Earlier HERD work.** Hearth builds on two pieces of work by HERD, a startup I co-founded, from before this module. The Ohm Stone's speech-to-vibration filter (I helped build it last year) is reimplemented in `phone_link/static/haptic_dsp.js`, using the stone firmware's filter coefficients, noise gate and gain. `phone_link/haptic_out.py` drives its output the same way as HERD's DualSense test rig. The Ohm Stone itself is HERD hardware and Hearth does not change it. Neither the stone's firmware nor the rig's code is included here. Everything else in this repository was designed and built for this module.
 
 The Titillium Web fonts in `phone_link/static/fonts/` are third-party, used under the SIL Open Font License (licence file included).

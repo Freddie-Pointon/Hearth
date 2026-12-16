@@ -1,0 +1,13 @@
+event_id,t_rx,kind,angle_deg,tap1_deg,tap2_deg,disagree_deg,gap_ms,sharp_mV,process_ms,led_trigger,ack_ms,selected,led_ms
+2,1797110728.265,double,38.5,39.2,37.7,1.5,191,428,106,"calibration tap, no LED",26.8,,
+3,1797110729.999,double,33.7,33.1,34.3,1.2,201,416,91,"calibration tap, no LED",4.0,,
+4,1797110731.822,double,24.4,31.0,17.8,13.3,231,527,101,"calibration tap, no LED",7.9,,
+6,1797110763.027,double,227.7,227.7,227.7,0.0,181,390,105,"calibration tap, no LED",4.4,,
+7,1797110764.436,double,200.9,202.2,199.7,2.5,221,374,106,"calibration tap, no LED",21.3,,
+8,1797110765.985,double,200.1,199.7,200.6,0.9,217,440,96,"calibration tap, no LED",3.5,,
+9,1797110772.515,double,1.0,350.0,12.0,22.0,196,540,86,server reply (LED off),5.2,U1,
+10,1797110787.646,double,219.1,216.9,221.4,4.5,227,292,89,server reply (LED off),28.4,U2,
+11,1797110796.647,double,150.0,150.0,,,180,372,89,server reply (LED off),12.5,U2,
+12,1797110801.439,double,116.2,117.8,114.7,3.1,210,897,93,server reply (LED off),15.3,,
+13,1797110809.122,double,344.8,337.5,352.1,14.6,221,724,106,server reply (LED off),20.2,U1,
+14,1797110815.178,double,291.6,279.7,303.5,23.8,181,645,109,server reply (LED off),25.2,,

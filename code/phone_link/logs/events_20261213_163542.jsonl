@@ -1,0 +1,19 @@
+{"t": 1797179742.449, "event": "server_start", "mode": "tunnel", "select": "motion", "win_ratio": 2.0, "lead_ratio": 1.5, "lone_ratio": 4.0, "tap_lead": 0.551, "tap_win": 0.1, "wait": 1.0}
+{"t": 1797179746.93, "event": "tunnel_up"}
+{"t": 1797179753.558, "event": "puck_online"}
+{"t": 1797179767.668, "event": "phone_new", "id": "5c71e611-9aa7-4a62-a01a-f5ec5275a898", "name": "U1"}
+{"t": 1797179767.668, "event": "phone_join", "id": "5c71e611-9aa7-4a62-a01a-f5ec5275a898", "name": "U1"}
+{"t": 1797179767.679, "event": "select", "mode": "motion", "phone": "U1", "phone_id": "5c71e611-9aa7-4a62-a01a-f5ec5275a898", "rule": "first"}
+{"t": 1797179767.68, "event": "listen_switch", "to": "U1", "id": "5c71e611-9aa7-4a62-a01a-f5ec5275a898", "listener_t": 0.0}
+{"t": 1797179768.478, "event": "recording_start", "folder": "C:\\IoT\\code\\phone_link\\recordings\\session_20261213_163542"}
+{"t": 1797179768.478, "event": "imu_start", "id": "5c71e611-9aa7-4a62-a01a-f5ec5275a898", "name": "U1", "file": "U1_5c71e6_imu.csv"}
+{"t": 1797179768.492, "event": "audio_start", "id": "5c71e611-9aa7-4a62-a01a-f5ec5275a898", "name": "U1", "file": "U1_5c71e6.wav"}
+{"t": 1797179768.596, "event": "audio_info", "id": "5c71e611-9aa7-4a62-a01a-f5ec5275a898", "name": "U1", "inRate": 48000, "processing": false, "settings": {"autoGainControl": false, "channelCount": 1, "echoCancellation": false, "latency": 0.04, "noiseSuppression": false, "sampleRate": 48000, "sampleSize": 16, "voiceIsolation": false}}
+{"t": 1797179769.468, "event": "tap", "n": 1, "source": "puck", "kind": "single", "angle": 305.0, "tap1": 305.0, "event_id": 2, "mode": 4, "led_width": 768, "bridge_ms": 73.0, "t_rx": 1797179769.395}
+{"t": 1797179770.674, "event": "tap_felt", "tap": 1, "kind": "single", "angle": 305.0, "use": null, "strongest": "U1", "phones": {"U1": {"peak": 2.363, "base": null, "ratio": null, "gyro_peak": 7.1}}}
+{"t": 1797179772.28, "event": "select", "mode": "motion", "tap": 2, "source": "puck", "angle": 307.3, "phone": "U1", "phone_id": "5c71e611-9aa7-4a62-a01a-f5ec5275a898", "rule": "kept", "best": null, "best_score": null, "second": null, "second_score": null, "diff": null, "wait_ms": 406, "tap1_to_decision_ms": 1056, "candidates": 1, "learned": {}, "scores": {"U1": {"status": "warming up", "score": null, "acc": null, "gyro": null, "acc_q": null, "gyro_q": null, "by": null, "lag_ms": null}}, "changed": false}
+{"t": 1797179772.286, "event": "tap", "n": 2, "source": "puck", "kind": "double", "angle": 307.3, "tap1": 307.3, "tap2": 307.3, "disagree": 0.0, "gap_ms": 187.0, "event_id": 3, "mode": 4, "led_width": 768, "bridge_ms": 100.8, "t_rx": 1797179771.775, "use": "select", "selected": "U1", "rule": "kept"}
+{"t": 1797179773.467, "event": "tap_felt", "tap": 2, "kind": "double", "angle": 307.3, "use": "select", "strongest": "U1", "phones": {"U1": {"peak": 2.959, "base": 0.004, "ratio": 591.8, "gyro_peak": 1.92}}}
+{"t": 1797179824.627, "event": "phone_leave", "id": "5c71e611-9aa7-4a62-a01a-f5ec5275a898", "name": "U1"}
+{"t": 1797179824.629, "event": "audio_stop", "id": "5c71e611-9aa7-4a62-a01a-f5ec5275a898", "name": "U1", "received": 2802, "lost": 0, "dropped": 805}
+{"t": 1797179824.639, "event": "tunnel_exit", "code": 1}

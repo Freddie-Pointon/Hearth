@@ -1,0 +1,13 @@
+# Laptop side of Hearth (Python 3.12, Windows). Install with:  py -m pip install -r requirements.txt
+numpy
+scipy
+matplotlib
+pandas            # analysis/phone_imu_sweep.py
+pyserial          # USB link to the Pico (picolink.py)
+mpremote          # firmware upload (picolink.py runs it)
+mpy-cross         # optional: compiles the firmware before upload
+aiohttp           # phone-link server
+qrcode            # join QR code on the dashboard
+sounddevice       # optional: live haptic output (haptic_out.py)
+scikit-learn      # learned direction model and its studies (tap_model.py, live.py, *_checks.py)
+watchdog          # build_workbook.py --watch

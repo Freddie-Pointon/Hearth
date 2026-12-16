@@ -1,0 +1,44 @@
+{"t": 1797110693.148, "event": "server_start", "mode": "tunnel"}
+{"t": 1797110698.415, "event": "tunnel_up"}
+{"t": 1797110700.516, "event": "puck_online"}
+{"t": 1797110717.051, "event": "phone_new", "id": "05202618-489c-418f-b64e-db1080bfd33f", "name": "U1"}
+{"t": 1797110717.053, "event": "phone_join", "id": "05202618-489c-418f-b64e-db1080bfd33f", "name": "U1"}
+{"t": 1797110718.711, "event": "recording_start", "folder": "C:\\IoT\\code\\phone_link\\recordings\\session_20261212_212453"}
+{"t": 1797110718.718, "event": "audio_start", "id": "05202618-489c-418f-b64e-db1080bfd33f", "name": "U1", "file": "U1_052026.wav"}
+{"t": 1797110718.897, "event": "audio_info", "id": "05202618-489c-418f-b64e-db1080bfd33f", "name": "U1", "inRate": 48000, "processing": false, "settings": {"autoGainControl": false, "channelCount": 1, "echoCancellation": false, "latency": 0.04, "noiseSuppression": false, "sampleRate": 48000, "sampleSize": 16, "voiceIsolation": false}}
+{"t": 1797110722.671, "event": "cal_start", "id": "05202618-489c-418f-b64e-db1080bfd33f", "name": "U1"}
+{"t": 1797110728.398, "event": "tap", "n": 1, "source": "puck", "kind": "double", "angle": 38.5, "tap1": 39.2, "tap2": 37.7, "disagree": 1.5, "gap_ms": 192.0, "event_id": 2, "bridge_ms": 133.0, "use": "calibration"}
+{"t": 1797110730.099, "event": "tap", "n": 2, "source": "puck", "kind": "double", "angle": 33.7, "tap1": 33.1, "tap2": 34.3, "disagree": 1.2, "gap_ms": 201.0, "event_id": 3, "bridge_ms": 99.5, "use": "calibration"}
+{"t": 1797110731.941, "event": "cal_done", "id": "05202618-489c-418f-b64e-db1080bfd33f", "name": "U1", "angle": 32.2, "spread": 7.8, "angles": [38.5, 33.7, 24.4]}
+{"t": 1797110731.941, "event": "tap", "n": 3, "source": "puck", "kind": "double", "angle": 24.4, "tap1": 31.0, "tap2": 17.8, "disagree": 13.3, "gap_ms": 231.0, "event_id": 4, "bridge_ms": 108.1, "use": "calibration"}
+{"t": 1797110755.003, "event": "phone_new", "id": "08ec3d49-1d0e-4839-a192-773a2d685b8b", "name": "U2"}
+{"t": 1797110755.003, "event": "phone_join", "id": "08ec3d49-1d0e-4839-a192-773a2d685b8b", "name": "U2"}
+{"t": 1797110759.132, "event": "audio_start", "id": "08ec3d49-1d0e-4839-a192-773a2d685b8b", "name": "U2", "file": "U2_08ec3d.wav"}
+{"t": 1797110759.264, "event": "audio_info", "id": "08ec3d49-1d0e-4839-a192-773a2d685b8b", "name": "U2", "inRate": 48000, "processing": false, "settings": {"autoGainControl": false, "channelCount": 1, "echoCancellation": false, "latency": 0.04, "noiseSuppression": false, "sampleRate": 48000, "sampleSize": 16, "voiceIsolation": false}}
+{"t": 1797110761.334, "event": "cal_start", "id": "08ec3d49-1d0e-4839-a192-773a2d685b8b", "name": "U2"}
+{"t": 1797110763.14, "event": "tap", "n": 4, "source": "puck", "kind": "double", "angle": 227.7, "tap1": 227.7, "tap2": 227.7, "disagree": 0.0, "gap_ms": 181.0, "event_id": 6, "bridge_ms": 112.1, "use": "calibration"}
+{"t": 1797110764.56, "event": "tap", "n": 5, "source": "puck", "kind": "double", "angle": 200.9, "tap1": 202.2, "tap2": 199.7, "disagree": 2.5, "gap_ms": 221.0, "event_id": 7, "bridge_ms": 124.3, "use": "calibration"}
+{"t": 1797110766.084, "event": "cal_done", "id": "08ec3d49-1d0e-4839-a192-773a2d685b8b", "name": "U2", "angle": 209.5, "spread": 18.2, "angles": [227.7, 200.9, 200.1]}
+{"t": 1797110766.084, "event": "tap", "n": 6, "source": "puck", "kind": "double", "angle": 200.1, "tap1": 199.7, "tap2": 200.6, "disagree": 0.9, "gap_ms": 216.0, "event_id": 8, "bridge_ms": 97.6, "use": "calibration"}
+{"t": 1797110772.598, "event": "select", "tap": 7, "source": "puck", "angle": 1.0, "phone": "U1", "phone_id": "05202618-489c-418f-b64e-db1080bfd33f", "diff": 31.2, "nearest": "U1", "nearest_diff": 31.2, "candidates": 2, "changed": true}
+{"t": 1797110772.605, "event": "tap", "n": 7, "source": "puck", "kind": "double", "angle": 1.0, "tap1": 350.0, "tap2": 12.0, "disagree": 22.0, "gap_ms": 196.0, "event_id": 9, "bridge_ms": 83.4, "use": "select", "selected": "U1", "sel_diff": 31.2}
+{"t": 1797110772.63, "event": "listen_switch", "to": "U1", "id": "05202618-489c-418f-b64e-db1080bfd33f", "listener_t": 53.9}
+{"t": 1797110787.761, "event": "select", "tap": 8, "source": "puck", "angle": 219.1, "phone": "U2", "phone_id": "08ec3d49-1d0e-4839-a192-773a2d685b8b", "diff": 9.6, "nearest": "U2", "nearest_diff": 9.6, "candidates": 2, "changed": true}
+{"t": 1797110787.763, "event": "tap", "n": 8, "source": "puck", "kind": "double", "angle": 219.1, "tap1": 216.9, "tap2": 221.4, "disagree": 4.5, "gap_ms": 227.0, "event_id": 10, "bridge_ms": 115.0, "use": "select", "selected": "U2", "sel_diff": 9.6}
+{"t": 1797110787.792, "event": "listen_switch", "to": "U2", "id": "08ec3d49-1d0e-4839-a192-773a2d685b8b", "listener_t": 69.06}
+{"t": 1797110796.747, "event": "select", "tap": 9, "source": "puck", "angle": 150.0, "phone": "U2", "phone_id": "08ec3d49-1d0e-4839-a192-773a2d685b8b", "diff": 59.5, "nearest": "U2", "nearest_diff": 59.5, "candidates": 2, "changed": false}
+{"t": 1797110796.748, "event": "tap", "n": 9, "source": "puck", "kind": "double", "angle": 150.0, "tap1": 150.0, "gap_ms": 180.0, "event_id": 11, "bridge_ms": 99.7, "use": "select", "selected": "U2", "sel_diff": 59.5}
+{"t": 1797110801.545, "event": "select", "tap": 10, "source": "puck", "angle": 116.2, "phone": null, "phone_id": null, "diff": null, "nearest": "U1", "nearest_diff": 84.0, "candidates": 2, "changed": true}
+{"t": 1797110801.547, "event": "tap", "n": 10, "source": "puck", "kind": "double", "angle": 116.2, "tap1": 117.8, "tap2": 114.7, "disagree": 3.1, "gap_ms": 210.0, "event_id": 12, "bridge_ms": 105.7, "use": "select"}
+{"t": 1797110801.562, "event": "listen_switch", "to": null, "id": null, "listener_t": 82.84}
+{"t": 1797110809.245, "event": "select", "tap": 11, "source": "puck", "angle": 344.8, "phone": "U1", "phone_id": "05202618-489c-418f-b64e-db1080bfd33f", "diff": 47.4, "nearest": "U1", "nearest_diff": 47.4, "candidates": 2, "changed": true}
+{"t": 1797110809.246, "event": "tap", "n": 11, "source": "puck", "kind": "double", "angle": 344.8, "tap1": 337.5, "tap2": 352.1, "disagree": 14.6, "gap_ms": 221.0, "event_id": 13, "bridge_ms": 122.9, "use": "select", "selected": "U1", "sel_diff": 47.4}
+{"t": 1797110809.258, "event": "listen_switch", "to": "U1", "id": "05202618-489c-418f-b64e-db1080bfd33f", "listener_t": 90.54}
+{"t": 1797110815.308, "event": "select", "tap": 12, "source": "puck", "angle": 291.6, "phone": null, "phone_id": null, "diff": null, "nearest": "U2", "nearest_diff": 82.1, "candidates": 2, "changed": true}
+{"t": 1797110815.308, "event": "tap", "n": 12, "source": "puck", "kind": "double", "angle": 291.6, "tap1": 279.7, "tap2": 303.5, "disagree": 23.8, "gap_ms": 181.0, "event_id": 14, "bridge_ms": 130.2, "use": "select"}
+{"t": 1797110815.324, "event": "listen_switch", "to": null, "id": null, "listener_t": 96.6}
+{"t": 1797110834.691, "event": "phone_leave", "id": "05202618-489c-418f-b64e-db1080bfd33f", "name": "U1"}
+{"t": 1797110834.693, "event": "phone_leave", "id": "08ec3d49-1d0e-4839-a192-773a2d685b8b", "name": "U2"}
+{"t": 1797110834.693, "event": "audio_stop", "id": "05202618-489c-418f-b64e-db1080bfd33f", "name": "U1", "received": 5786, "lost": 0, "dropped": 0}
+{"t": 1797110834.694, "event": "audio_stop", "id": "08ec3d49-1d0e-4839-a192-773a2d685b8b", "name": "U2", "received": 3771, "lost": 0, "dropped": 0}
+{"t": 1797110834.705, "event": "tunnel_exit", "code": 1}

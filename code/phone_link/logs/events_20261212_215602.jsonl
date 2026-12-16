@@ -1,0 +1,55 @@
+{"t": 1797112562.553, "event": "server_start", "mode": "tunnel"}
+{"t": 1797112567.074, "event": "tunnel_up"}
+{"t": 1797112575.98, "event": "puck_online"}
+{"t": 1797112595.586, "event": "phone_new", "id": "be8e7972-30e7-4a49-9860-58b03e1dc43d", "name": "U1"}
+{"t": 1797112595.586, "event": "phone_join", "id": "be8e7972-30e7-4a49-9860-58b03e1dc43d", "name": "U1"}
+{"t": 1797112596.01, "event": "recording_start", "folder": "C:\\IoT\\code\\phone_link\\recordings\\session_20261212_215602"}
+{"t": 1797112596.012, "event": "imu_start", "id": "be8e7972-30e7-4a49-9860-58b03e1dc43d", "name": "U1", "file": "U1_be8e79_imu.csv"}
+{"t": 1797112596.735, "event": "audio_start", "id": "be8e7972-30e7-4a49-9860-58b03e1dc43d", "name": "U1", "file": "U1_be8e79.wav"}
+{"t": 1797112596.91, "event": "audio_info", "id": "be8e7972-30e7-4a49-9860-58b03e1dc43d", "name": "U1", "inRate": 48000, "processing": false, "settings": {"autoGainControl": false, "channelCount": 1, "echoCancellation": false, "latency": 0.04, "noiseSuppression": false, "sampleRate": 48000, "sampleSize": 16, "voiceIsolation": false}}
+{"t": 1797112625.924, "event": "phone_new", "id": "1a4d6bd9-1ac4-4fe4-8a15-e242ffdfe25b", "name": "U2"}
+{"t": 1797112625.924, "event": "phone_join", "id": "1a4d6bd9-1ac4-4fe4-8a15-e242ffdfe25b", "name": "U2"}
+{"t": 1797112626.173, "event": "imu_start", "id": "1a4d6bd9-1ac4-4fe4-8a15-e242ffdfe25b", "name": "U2", "file": "U2_1a4d6b_imu.csv"}
+{"t": 1797112626.764, "event": "audio_start", "id": "1a4d6bd9-1ac4-4fe4-8a15-e242ffdfe25b", "name": "U2", "file": "U2_1a4d6b.wav"}
+{"t": 1797112626.916, "event": "audio_info", "id": "1a4d6bd9-1ac4-4fe4-8a15-e242ffdfe25b", "name": "U2", "inRate": 48000, "processing": false, "settings": {"autoGainControl": false, "channelCount": 1, "echoCancellation": false, "latency": 0.04, "noiseSuppression": false, "sampleRate": 48000, "sampleSize": 16, "voiceIsolation": false}}
+{"t": 1797112641.018, "event": "select", "tap": 1, "source": "puck", "angle": 342.3, "phone": null, "phone_id": null, "diff": null, "nearest": null, "nearest_diff": null, "candidates": 0, "changed": false}
+{"t": 1797112641.02, "event": "tap", "n": 1, "source": "puck", "kind": "double", "angle": 342.3, "tap1": 342.8, "tap2": 341.7, "disagree": 1.1, "gap_ms": 234.0, "event_id": 7, "bridge_ms": 131.6, "t_rx": 1797112640.886, "use": "select"}
+{"t": 1797112642.215, "event": "tap_felt", "tap": 1, "kind": "double", "angle": 342.3, "use": "select", "strongest": "U1", "phones": {"U1": {"peak": 0.806, "base": 0.0, "ratio": 161.2, "gyro_peak": 0.54}, "U2": {"peak": 0.1, "base": 0.0, "ratio": 20.0, "gyro_peak": 0.22}}}
+{"t": 1797112645.117, "event": "select", "tap": 2, "source": "puck", "angle": 32.4, "phone": null, "phone_id": null, "diff": null, "nearest": null, "nearest_diff": null, "candidates": 0, "changed": false}
+{"t": 1797112645.119, "event": "tap", "n": 2, "source": "puck", "kind": "double", "angle": 32.4, "tap1": 21.9, "tap2": 42.8, "disagree": 20.9, "gap_ms": 234.0, "event_id": 8, "bridge_ms": 99.9, "t_rx": 1797112645.017, "use": "select"}
+{"t": 1797112646.317, "event": "tap_felt", "tap": 2, "kind": "double", "angle": 32.4, "use": "select", "strongest": "U1", "phones": {"U1": {"peak": 0.1, "base": 0.0, "ratio": 20.0, "gyro_peak": 0.22}, "U2": {"peak": 0.0, "base": 0.0, "ratio": 0.0, "gyro_peak": 0.14}}}
+{"t": 1797112649.128, "event": "select", "tap": 3, "source": "puck", "angle": 57.9, "phone": null, "phone_id": null, "diff": null, "nearest": null, "nearest_diff": null, "candidates": 0, "changed": false}
+{"t": 1797112649.129, "event": "tap", "n": 3, "source": "puck", "kind": "double", "angle": 57.9, "tap1": 57.9, "tap2": 57.9, "disagree": 0.0, "gap_ms": 238.0, "event_id": 10, "bridge_ms": 92.7, "t_rx": 1797112649.035, "use": "select"}
+{"t": 1797112650.313, "event": "tap_felt", "tap": 3, "kind": "double", "angle": 57.9, "use": "select", "strongest": "U1", "phones": {"U1": {"peak": 0.1, "base": 0.001, "ratio": 20.0, "gyro_peak": 0.22}, "U2": {"peak": 0.1, "base": 0.002, "ratio": 20.0, "gyro_peak": 0.22}}}
+{"t": 1797112657.55, "event": "select", "tap": 4, "source": "puck", "angle": 88.9, "phone": null, "phone_id": null, "diff": null, "nearest": null, "nearest_diff": null, "candidates": 0, "changed": false}
+{"t": 1797112657.551, "event": "tap", "n": 4, "source": "puck", "kind": "double", "angle": 88.9, "tap1": 88.9, "tap2": 88.9, "disagree": 0.0, "gap_ms": 233.0, "event_id": 12, "bridge_ms": 94.9, "t_rx": 1797112657.455, "use": "select"}
+{"t": 1797112658.731, "event": "tap_felt", "tap": 4, "kind": "double", "angle": 88.9, "use": "select", "strongest": "U2", "phones": {"U2": {"peak": 0.307, "base": 0.018, "ratio": 17.5, "gyro_peak": 0.61}, "U1": {"peak": 0.1, "base": 0.004, "ratio": 20.0, "gyro_peak": 0.14}}}
+{"t": 1797112660.45, "event": "select", "tap": 5, "source": "puck", "angle": 112.7, "phone": null, "phone_id": null, "diff": null, "nearest": null, "nearest_diff": null, "candidates": 0, "changed": false}
+{"t": 1797112660.455, "event": "tap", "n": 5, "source": "puck", "kind": "double", "angle": 112.7, "tap1": 111.8, "tap2": 113.6, "disagree": 1.9, "gap_ms": 254.0, "event_id": 13, "bridge_ms": 88.8, "t_rx": 1797112660.361, "use": "select"}
+{"t": 1797112661.637, "event": "tap_felt", "tap": 5, "kind": "double", "angle": 112.7, "use": "select", "strongest": "U2", "phones": {"U2": {"peak": 0.1, "base": 0.001, "ratio": 20.0, "gyro_peak": 0.98}, "U1": {"peak": 0.0, "base": 0.0, "ratio": 0.0, "gyro_peak": 0.14}}}
+{"t": 1797112665.369, "event": "select", "tap": 6, "source": "puck", "angle": 116.2, "phone": null, "phone_id": null, "diff": null, "nearest": null, "nearest_diff": null, "candidates": 0, "changed": false}
+{"t": 1797112665.37, "event": "tap", "n": 6, "source": "puck", "kind": "double", "angle": 116.2, "tap1": 117.0, "tap2": 115.4, "disagree": 1.5, "gap_ms": 239.0, "event_id": 16, "bridge_ms": 101.8, "t_rx": 1797112665.267, "use": "select"}
+{"t": 1797112666.564, "event": "tap_felt", "tap": 6, "kind": "double", "angle": 116.2, "use": "select", "strongest": "U2", "phones": {"U2": {"peak": 0.205, "base": 0.02, "ratio": 10.2, "gyro_peak": 0.72}, "U1": {"peak": 0.2, "base": 0.005, "ratio": 37.5, "gyro_peak": 0.22}}}
+{"t": 1797112667.554, "event": "select", "tap": 7, "source": "puck", "angle": 176.9, "phone": null, "phone_id": null, "diff": null, "nearest": null, "nearest_diff": null, "candidates": 0, "changed": false}
+{"t": 1797112667.555, "event": "tap", "n": 7, "source": "puck", "kind": "double", "angle": 176.9, "tap1": 179.3, "tap2": 174.6, "disagree": 4.6, "gap_ms": 258.0, "event_id": 17, "bridge_ms": 102.6, "t_rx": 1797112667.451, "use": "select"}
+{"t": 1797112668.744, "event": "tap_felt", "tap": 7, "kind": "double", "angle": 176.9, "use": "select", "strongest": "U1", "phones": {"U1": {"peak": 0.1, "base": 0.001, "ratio": 20.0, "gyro_peak": 0.14}, "U2": {"peak": 0.1, "base": 0.004, "ratio": 20.0, "gyro_peak": 0.71}}}
+{"t": 1797112669.567, "event": "select", "tap": 8, "source": "puck", "angle": 194.3, "phone": null, "phone_id": null, "diff": null, "nearest": null, "nearest_diff": null, "candidates": 0, "changed": false}
+{"t": 1797112669.568, "event": "tap", "n": 8, "source": "puck", "kind": "double", "angle": 194.3, "tap1": 194.3, "tap2": 194.3, "disagree": 0.0, "gap_ms": 276.0, "event_id": 18, "bridge_ms": 109.2, "t_rx": 1797112669.458, "use": "select"}
+{"t": 1797112670.746, "event": "tap_felt", "tap": 8, "kind": "double", "angle": 194.3, "use": "select", "strongest": "U1", "phones": {"U1": {"peak": 0.11, "base": 0.0, "ratio": 22.0, "gyro_peak": 0.2}, "U2": {"peak": 0.1, "base": 0.0, "ratio": 20.0, "gyro_peak": 0.14}}}
+{"t": 1797112672.051, "event": "select", "tap": 9, "source": "puck", "angle": 259.5, "phone": null, "phone_id": null, "diff": null, "nearest": null, "nearest_diff": null, "candidates": 0, "changed": false}
+{"t": 1797112672.055, "event": "tap", "n": 9, "source": "puck", "kind": "double", "angle": 259.5, "tap1": 258.3, "tap2": 260.7, "disagree": 2.5, "gap_ms": 276.0, "event_id": 19, "bridge_ms": 100.2, "t_rx": 1797112671.951, "use": "select"}
+{"t": 1797112673.243, "event": "tap_felt", "tap": 9, "kind": "double", "angle": 259.5, "use": "select", "strongest": "U1", "phones": {"U1": {"peak": 0.316, "base": 0.0, "ratio": 63.1, "gyro_peak": 0.22}, "U2": {"peak": 0.097, "base": 0.004, "ratio": 19.5, "gyro_peak": 0.3}}}
+{"t": 1797112674.442, "event": "select", "tap": 10, "source": "puck", "angle": 285.8, "phone": null, "phone_id": null, "diff": null, "nearest": null, "nearest_diff": null, "candidates": 0, "changed": false}
+{"t": 1797112674.444, "event": "tap", "n": 10, "source": "puck", "kind": "double", "angle": 285.8, "tap1": 285.8, "tap2": 285.8, "disagree": 0.0, "gap_ms": 269.0, "event_id": 20, "bridge_ms": 108.0, "t_rx": 1797112674.334, "use": "select"}
+{"t": 1797112675.623, "event": "tap_felt", "tap": 10, "kind": "double", "angle": 285.8, "use": "select", "strongest": "U1", "phones": {"U1": {"peak": 0.585, "base": 0.007, "ratio": 82.8, "gyro_peak": 0.3}, "U2": {"peak": 0.099, "base": 0.011, "ratio": 8.6, "gyro_peak": 0.24}}}
+{"t": 1797112682.128, "event": "select", "tap": 11, "source": "puck", "angle": 296.1, "phone": null, "phone_id": null, "diff": null, "nearest": null, "nearest_diff": null, "candidates": 0, "changed": false}
+{"t": 1797112682.13, "event": "tap", "n": 11, "source": "puck", "kind": "double", "angle": 296.1, "tap1": 295.7, "tap2": 296.6, "disagree": 0.9, "gap_ms": 236.0, "event_id": 21, "bridge_ms": 117.1, "t_rx": 1797112682.011, "use": "select"}
+{"t": 1797112683.318, "event": "tap_felt", "tap": 11, "kind": "double", "angle": 296.1, "use": "select", "strongest": "U1", "phones": {"U1": {"peak": 0.2, "base": 0.0, "ratio": 40.0, "gyro_peak": 0.22}, "U2": {"peak": 0.1, "base": 0.0, "ratio": 20.0, "gyro_peak": 0.24}}}
+{"t": 1797112684.312, "event": "select", "tap": 12, "source": "puck", "angle": 309.0, "phone": null, "phone_id": null, "diff": null, "nearest": null, "nearest_diff": null, "candidates": 0, "changed": false}
+{"t": 1797112684.314, "event": "tap", "n": 12, "source": "puck", "kind": "double", "angle": 309.0, "tap1": 309.4, "tap2": 308.6, "disagree": 0.8, "gap_ms": 251.0, "event_id": 22, "bridge_ms": 117.4, "t_rx": 1797112684.195, "use": "select"}
+{"t": 1797112685.501, "event": "tap_felt", "tap": 12, "kind": "double", "angle": 309.0, "use": "select", "strongest": "U1", "phones": {"U1": {"peak": 0.598, "base": 0.0, "ratio": 119.6, "gyro_peak": 0.57}, "U2": {"peak": 0.0, "base": 0.0, "ratio": 0.0, "gyro_peak": 0.14}}}
+{"t": 1797112727.36, "event": "phone_leave", "id": "be8e7972-30e7-4a49-9860-58b03e1dc43d", "name": "U1"}
+{"t": 1797112727.361, "event": "phone_leave", "id": "1a4d6bd9-1ac4-4fe4-8a15-e242ffdfe25b", "name": "U2"}
+{"t": 1797112727.362, "event": "audio_stop", "id": "be8e7972-30e7-4a49-9860-58b03e1dc43d", "name": "U1", "received": 6519, "lost": 0, "dropped": 0}
+{"t": 1797112727.362, "event": "audio_stop", "id": "1a4d6bd9-1ac4-4fe4-8a15-e242ffdfe25b", "name": "U2", "received": 5022, "lost": 0, "dropped": 0}
+{"t": 1797112727.37, "event": "tunnel_exit", "code": 1}

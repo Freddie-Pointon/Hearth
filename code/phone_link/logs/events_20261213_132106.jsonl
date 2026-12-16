@@ -1,0 +1,6 @@
+{"t": 1797168066.988, "event": "server_start", "mode": "tunnel", "select": "motion", "win_ratio": 2.0, "lead_ratio": 1.5, "tap_lead": 0.551, "tap_win": 0.1, "wait": 1.0}
+{"t": 1797168071.546, "event": "tunnel_up"}
+{"t": 1797168077.173, "event": "puck_online"}
+{"t": 1797168240.357, "event": "join_rejected", "reason": "bad token"}
+{"t": 1797168250.309, "event": "join_rejected", "reason": "bad token"}
+{"t": 1797168258.914, "event": "tunnel_exit", "code": 1}

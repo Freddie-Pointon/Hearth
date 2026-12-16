@@ -1,0 +1,13 @@
+event_id,t_rx,kind,angle_deg,tap1_deg,tap2_deg,disagree_deg,gap_ms,sharp_mV,process_ms,led_trigger,ack_ms,selected,led_ms
+7,1797112640.886,double,342.3,342.8,341.7,1.1,234,891,114,server reply (LED off),17.0,,
+8,1797112645.017,double,32.4,21.9,42.8,20.9,234,350,97,server reply (LED off),5.7,,
+10,1797112649.035,double,57.9,57.9,57.9,0.0,238,534,85,server reply (LED off),4.8,,
+12,1797112657.455,double,88.9,88.9,88.9,0.0,233,536,91,server reply (LED off),4.6,,
+13,1797112660.361,double,112.7,111.8,113.6,1.9,254,800,90,server reply (LED off),4.4,,
+16,1797112665.267,double,116.2,117.0,115.4,1.5,239,779,91,server reply (LED off),3.8,,
+17,1797112667.451,double,176.9,179.3,174.6,4.6,258,1270,98,server reply (LED off),4.2,,
+18,1797112669.458,double,194.3,194.3,194.3,0.0,276,565,94,server reply (LED off),14.6,,
+19,1797112671.951,double,259.5,258.3,260.7,2.5,276,889,90,server reply (LED off),4.1,,
+20,1797112674.334,double,285.8,285.8,285.8,0.0,269,839,81,server reply (LED off),24.2,,
+21,1797112682.011,double,296.1,295.7,296.6,0.9,236,689,94,server reply (LED off),25.1,,
+22,1797112684.195,double,309.0,309.4,308.6,0.8,251,1081,94,server reply (LED off),23.5,,

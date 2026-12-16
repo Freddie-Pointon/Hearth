@@ -1,0 +1,44 @@
+/* Hearth / HERD brand styles (13 Dec 2026), from the HERD deck in Figma ("HERD Next Steps"):
+   Soho Gothic Pro Light / Regular, ink #1E1E1C, secondary = ink at 50 %, accent magenta #EC078D,
+   white paper, grey wordmark. Dark mode (13 Dec, user's choice): same accent and type on near-black. Soho Gothic Pro is a licensed desktop font: it is used where it is
+   installed (local()); everywhere else Titillium Web (SIL OFL, served from /static/fonts) stands in. */
+@font-face { font-family: "Hearth Sans"; font-weight: 300; font-display: swap;
+  src: local("Soho Gothic Pro Light"), local("SohoGothicPro-Light"),
+       url("/static/fonts/titillium-web-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "Hearth Sans"; font-weight: 400; font-display: swap;
+  src: local("Soho Gothic Pro"), local("Soho Gothic Pro Regular"), local("SohoGothicPro-Regular"),
+       url("/static/fonts/titillium-web-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Hearth Sans"; font-weight: 600; font-display: swap;
+  src: local("Soho Gothic Pro Medium"), local("SohoGothicPro-Medium"),
+       url("/static/fonts/titillium-web-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  --paper: #121211;          /* page */
+  --card: #1E1E1C;           /* the deck's ink, used as the surface */
+  --wash: #262624;           /* quiet fills inside cards */
+  --line: #33332F;
+  --ink: #F2F2F0;
+  --ink-2: #9A9A97;          /* secondary text (the deck's 50 % labels) */
+  --ink-3: #8F8F8D;          /* wordmark grey */
+  --magenta: #EC078D;
+  --magenta-ink: #FF5DB5;    /* magenta light enough for small text on dark */
+  --magenta-wash: rgba(236, 7, 141, 0.14);
+  --warn: #F2B95C; --warn-wash: rgba(242, 185, 92, 0.12);
+  --bad: #FF7B70;  --bad-wash: rgba(255, 123, 112, 0.12);
+  --track: 0.04em;           /* deck letter-spacing for caps */
+  --font: "Hearth Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+html { background: var(--paper); }
+body { font-family: var(--font); font-weight: 400; color: var(--ink); background: var(--paper); margin: 0;
+       -webkit-font-smoothing: antialiased; }
+.caps { text-transform: uppercase; letter-spacing: var(--track); }
+.label { text-transform: uppercase; letter-spacing: var(--track); color: var(--ink-2); font-weight: 400; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand .wordmark { height: 24px; width: auto; display: block; }
+.brand .wordmark-text { font-weight: 300; font-size: 1.7rem; letter-spacing: 0.06em; color: var(--ink-3); line-height: 1; }
+.brand .product { font-weight: 300; font-size: 1.25rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+.brand .sep { width: 1px; height: 22px; background: var(--line); }
+.footer { color: var(--ink-3); font-size: 0.8rem; letter-spacing: var(--track); text-transform: uppercase; }
+button { font-family: var(--font); }
+.hidden { display: none !important; }

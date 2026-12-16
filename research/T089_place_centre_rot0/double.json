@@ -1,0 +1,13 @@
+{
+  "pre_ms": 10.0,
+  "post_ms": 15.0,
+  "thr_mv": 30.0,
+  "fs_agg": 500000.0,
+  "ring": 30000,
+  "gap_ms": 400.0,
+  "rearm_pct": 50.0,
+  "env_ms": 450.0,
+  "quiet_ms": 5.0,
+  "min_gap_ms": 150.0,
+  "discs": "ABC"
+}

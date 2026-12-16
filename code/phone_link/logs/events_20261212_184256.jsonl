@@ -1,0 +1,61 @@
+{"t": 1797100976.617, "event": "server_start", "mode": "tunnel"}
+{"t": 1797100981.865, "event": "tunnel_up"}
+{"t": 1797101037.378, "event": "puck_online"}
+{"t": 1797101060.39, "event": "phone_new", "id": "41f862d0-2391-4cb5-beb7-9906e3cd7b76", "name": "U1"}
+{"t": 1797101060.39, "event": "phone_join", "id": "41f862d0-2391-4cb5-beb7-9906e3cd7b76", "name": "U1"}
+{"t": 1797101072.345, "event": "tap", "n": 1, "source": "puck", "kind": "double", "angle": 342.0, "tap1": 342.1, "tap2": 341.8, "disagree": 0.4, "gap_ms": 212.0, "event_id": 3, "bridge_ms": 79.9}
+{"t": 1797101086.455, "event": "tap", "n": 2, "source": "puck", "kind": "double", "angle": 15.6, "tap1": 358.0, "tap2": 33.3, "disagree": 35.3, "gap_ms": 181.0, "event_id": 5, "bridge_ms": 68.5}
+{"t": 1797101093.993, "event": "tap", "n": 3, "source": "puck", "kind": "single", "angle": 351.6, "tap1": 351.6, "event_id": 6, "bridge_ms": 59.1}
+{"t": 1797101105.818, "event": "tap", "n": 4, "source": "puck", "kind": "double", "angle": 19.3, "tap1": 17.2, "tap2": 21.4, "disagree": 4.2, "gap_ms": 205.0, "event_id": 13, "bridge_ms": 63.7}
+{"t": 1797101110.083, "event": "tap", "n": 5, "source": "puck", "kind": "double", "angle": 258.3, "tap1": 259.3, "tap2": 257.3, "disagree": 2.1, "gap_ms": 199.0, "event_id": 14, "bridge_ms": 69.7}
+{"t": 1797101114.069, "event": "tap", "n": 6, "source": "puck", "kind": "single", "angle": 265.0, "tap1": 265.0, "event_id": 15, "bridge_ms": 31.5}
+{"t": 1797101117.92, "event": "tap", "n": 7, "source": "puck", "kind": "double", "angle": 17.0, "tap1": 17.4, "tap2": 16.5, "disagree": 0.9, "gap_ms": 218.0, "event_id": 16, "bridge_ms": 63.5}
+{"t": 1797101120.461, "event": "tap", "n": 8, "source": "puck", "kind": "double", "angle": 348.0, "tap1": 332.0, "tap2": 3.9, "disagree": 31.9, "gap_ms": 242.0, "event_id": 17, "bridge_ms": 93.7}
+{"t": 1797101124.003, "event": "tap", "n": 9, "source": "puck", "kind": "single", "angle": 203.1, "tap1": 203.1, "event_id": 18, "bridge_ms": 63.8}
+{"t": 1797101137.324, "event": "puck_offline"}
+{"t": 1797101150.913, "event": "puck_online"}
+{"t": 1797101150.913, "event": "tap", "n": 10, "source": "puck", "kind": "double", "angle": 21.4, "tap1": 21.7, "tap2": 21.1, "disagree": 0.7, "gap_ms": 251.0, "event_id": 1, "bridge_ms": 127.6}
+{"t": 1797101155.985, "event": "tap", "n": 11, "source": "puck", "kind": "double", "angle": 316.0, "tap1": 310.7, "tap2": 321.3, "disagree": 10.7, "gap_ms": 197.0, "event_id": 2, "bridge_ms": 117.3}
+{"t": 1797101173.442, "event": "puck_offline"}
+{"t": 1797101280.829, "event": "puck_online"}
+{"t": 1797101281.882, "event": "tap", "n": 12, "source": "puck", "kind": "single", "angle": 288.2, "tap1": 288.2, "event_id": 1, "bridge_ms": 99.9}
+{"t": 1797101286.927, "event": "tap", "n": 13, "source": "puck", "kind": "double", "angle": 306.5, "tap1": 297.3, "tap2": 315.7, "disagree": 18.4, "gap_ms": 203.0, "event_id": 2, "bridge_ms": 111.9}
+{"t": 1797101290.27, "event": "tap", "n": 14, "source": "puck", "kind": "double", "angle": 153.5, "tap1": 150.0, "tap2": 157.1, "disagree": 7.1, "gap_ms": 180.0, "event_id": 3, "bridge_ms": 105.2}
+{"t": 1797101300.516, "event": "tap", "n": 15, "source": "puck", "kind": "double", "angle": 105.1, "tap1": 107.0, "tap2": 103.3, "disagree": 3.7, "gap_ms": 210.0, "event_id": 6, "bridge_ms": 96.2}
+{"t": 1797101303.052, "event": "tap", "n": 16, "source": "puck", "kind": "double", "angle": 30.5, "tap1": 34.4, "tap2": 26.7, "disagree": 7.7, "gap_ms": 210.0, "event_id": 7, "bridge_ms": 100.3}
+{"t": 1797101306.182, "event": "tap", "n": 17, "source": "puck", "kind": "double", "angle": 34.4, "tap1": 34.4, "tap2": 34.4, "disagree": 0.0, "gap_ms": 214.0, "event_id": 8, "bridge_ms": 85.2}
+{"t": 1797101309.352, "event": "tap", "n": 18, "source": "puck", "kind": "single", "angle": 337.3, "tap1": 337.3, "event_id": 9, "bridge_ms": 74.2}
+{"t": 1797101318.852, "event": "tap", "n": 19, "source": "puck", "kind": "double", "angle": 297.9, "tap1": 274.3, "tap2": 321.4, "disagree": 47.1, "gap_ms": 221.0, "event_id": 12, "bridge_ms": 95.1}
+{"t": 1797101329.339, "event": "tap", "n": 20, "source": "puck", "kind": "single", "angle": 285.4, "tap1": 285.4, "event_id": 16, "bridge_ms": 79.6}
+{"t": 1797101338.905, "event": "tap", "n": 21, "source": "puck", "kind": "double", "angle": 12.5, "tap1": 84.2, "tap2": 300.8, "disagree": 143.4, "gap_ms": 318.0, "event_id": 21, "bridge_ms": 96.1}
+{"t": 1797101340.993, "event": "tap", "n": 22, "source": "puck", "kind": "double", "angle": 316.2, "tap1": 315.3, "tap2": 317.1, "disagree": 1.8, "gap_ms": 258.0, "event_id": 22, "bridge_ms": 89.4}
+{"t": 1797101342.722, "event": "tap", "n": 23, "source": "puck", "kind": "double", "angle": 314.7, "tap1": 315.7, "tap2": 313.7, "disagree": 2.0, "gap_ms": 252.0, "event_id": 23, "bridge_ms": 116.6}
+{"t": 1797101344.235, "event": "tap", "n": 24, "source": "puck", "kind": "double", "angle": 310.9, "tap1": 306.1, "tap2": 315.7, "disagree": 9.6, "gap_ms": 244.0, "event_id": 24, "bridge_ms": 89.0}
+{"t": 1797101345.79, "event": "tap", "n": 25, "source": "puck", "kind": "double", "angle": 301.6, "tap1": 295.4, "tap2": 307.9, "disagree": 12.5, "gap_ms": 245.0, "event_id": 25, "bridge_ms": 119.4}
+{"t": 1797101347.213, "event": "tap", "n": 26, "source": "puck", "kind": "double", "angle": 308.5, "tap1": 308.6, "tap2": 308.4, "disagree": 0.2, "gap_ms": 247.0, "event_id": 26, "bridge_ms": 80.3}
+{"t": 1797101348.694, "event": "tap", "n": 27, "source": "puck", "kind": "double", "angle": 308.6, "tap1": 308.6, "tap2": 308.6, "disagree": 0.0, "gap_ms": 241.0, "event_id": 27, "bridge_ms": 109.0}
+{"t": 1797101350.303, "event": "tap", "n": 28, "source": "puck", "kind": "double", "angle": 303.8, "tap1": 305.1, "tap2": 302.6, "disagree": 2.5, "gap_ms": 232.0, "event_id": 28, "bridge_ms": 129.2}
+{"t": 1797101352.506, "event": "tap", "n": 29, "source": "puck", "kind": "double", "angle": 290.1, "tap1": 289.6, "tap2": 290.5, "disagree": 0.9, "gap_ms": 204.0, "event_id": 29, "bridge_ms": 91.3}
+{"t": 1797101354.059, "event": "tap", "n": 30, "source": "puck", "kind": "double", "angle": 251.7, "tap1": 251.7, "tap2": 251.7, "disagree": 0.0, "gap_ms": 238.0, "event_id": 30, "bridge_ms": 134.8}
+{"t": 1797101355.955, "event": "tap", "n": 31, "source": "puck", "kind": "double", "angle": 309.2, "tap1": 309.1, "tap2": 309.3, "disagree": 0.2, "gap_ms": 224.0, "event_id": 31, "bridge_ms": 95.3}
+{"t": 1797101357.819, "event": "tap", "n": 32, "source": "puck", "kind": "double", "angle": 315.5, "tap1": 309.6, "tap2": 321.4, "disagree": 11.9, "gap_ms": 258.0, "event_id": 32, "bridge_ms": 99.2}
+{"t": 1797101359.439, "event": "tap", "n": 33, "source": "puck", "kind": "double", "angle": 303.3, "tap1": 301.9, "tap2": 304.7, "disagree": 2.8, "gap_ms": 241.0, "event_id": 33, "bridge_ms": 96.0}
+{"t": 1797101361.216, "event": "tap", "n": 34, "source": "puck", "kind": "double", "angle": 310.4, "tap1": 314.3, "tap2": 306.6, "disagree": 7.7, "gap_ms": 248.0, "event_id": 34, "bridge_ms": 95.7}
+{"t": 1797101362.869, "event": "tap", "n": 35, "source": "puck", "kind": "double", "angle": 354.5, "tap1": 336.1, "tap2": 13.0, "disagree": 37.0, "gap_ms": 262.0, "event_id": 35, "bridge_ms": 111.4}
+{"t": 1797101364.669, "event": "tap", "n": 36, "source": "puck", "kind": "double", "angle": 9.5, "tap1": 357.9, "tap2": 21.1, "disagree": 23.1, "gap_ms": 222.0, "event_id": 36, "bridge_ms": 106.1}
+{"t": 1797101366.138, "event": "tap", "n": 37, "source": "puck", "kind": "double", "angle": 342.1, "tap1": 342.7, "tap2": 341.4, "disagree": 1.2, "gap_ms": 245.0, "event_id": 37, "bridge_ms": 105.0}
+{"t": 1797101367.623, "event": "tap", "n": 38, "source": "puck", "kind": "double", "angle": 335.7, "tap1": 330.5, "tap2": 341.0, "disagree": 10.5, "gap_ms": 248.0, "event_id": 38, "bridge_ms": 86.1}
+{"t": 1797101368.997, "event": "tap", "n": 39, "source": "puck", "kind": "double", "angle": 355.0, "tap1": 21.4, "tap2": 328.5, "disagree": 52.9, "gap_ms": 249.0, "event_id": 39, "bridge_ms": 99.7}
+{"t": 1797101370.405, "event": "tap", "n": 40, "source": "puck", "kind": "double", "angle": 335.6, "tap1": 336.1, "tap2": 335.0, "disagree": 1.1, "gap_ms": 258.0, "event_id": 40, "bridge_ms": 108.3}
+{"t": 1797101371.905, "event": "tap", "n": 41, "source": "puck", "kind": "double", "angle": 336.9, "tap1": 301.7, "tap2": 12.1, "disagree": 70.5, "gap_ms": 236.0, "event_id": 41, "bridge_ms": 105.7}
+{"t": 1797101373.194, "event": "tap", "n": 42, "source": "puck", "kind": "double", "angle": 345.6, "tap1": 341.3, "tap2": 349.9, "disagree": 8.6, "gap_ms": 200.0, "event_id": 42, "bridge_ms": 110.4}
+{"t": 1797101379.377, "event": "tap", "n": 43, "source": "puck", "kind": "double", "angle": 303.0, "tap1": 291.5, "tap2": 314.4, "disagree": 22.9, "gap_ms": 228.0, "event_id": 45, "bridge_ms": 97.2}
+{"t": 1797101382.851, "event": "tap", "n": 44, "source": "puck", "kind": "double", "angle": 302.5, "tap1": 315.5, "tap2": 289.6, "disagree": 25.9, "gap_ms": 235.0, "event_id": 46, "bridge_ms": 95.8}
+{"t": 1797101386.697, "event": "tap", "n": 45, "source": "puck", "kind": "single", "angle": 286.4, "tap1": 286.4, "event_id": 48, "bridge_ms": 79.6}
+{"t": 1797101388.144, "event": "tap", "n": 46, "source": "puck", "kind": "single", "angle": 289.2, "tap1": 289.2, "event_id": 49, "bridge_ms": 80.6}
+{"t": 1797101391.533, "event": "tap", "n": 47, "source": "puck", "kind": "double", "angle": 299.1, "tap1": 296.3, "tap2": 301.9, "disagree": 5.6, "gap_ms": 213.0, "event_id": 51, "bridge_ms": 112.0}
+{"t": 1797101395.542, "event": "tap", "n": 48, "source": "puck", "kind": "double", "angle": 43.9, "tap1": 43.9, "gap_ms": 325.0, "event_id": 52, "bridge_ms": 119.4}
+{"t": 1797101438.676, "event": "puck_offline"}
+{"t": 1797101486.738, "event": "phone_visibility", "id": "41f862d0-2391-4cb5-beb7-9906e3cd7b76", "name": "U1", "state": "hidden"}
+{"t": 1797101491.696, "event": "phone_leave", "id": "41f862d0-2391-4cb5-beb7-9906e3cd7b76", "name": "U1"}
+{"t": 1797101736.092, "event": "tunnel_exit", "code": 1}

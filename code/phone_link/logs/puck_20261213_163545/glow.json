@@ -1,0 +1,11 @@
+{
+  "beats_sent": 134,
+  "brightness_changes": 99,
+  "pico_lag_ms_mode4": [
+    11.1,
+    11.0,
+    11.2,
+    11.6
+  ],
+  "pico_lag_ms_other": []
+}

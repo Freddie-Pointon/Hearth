@@ -1,0 +1,48 @@
+DIAG channels data=0 ctl=1 buf=0x2001f8e0 reload_to=0x5000002c
+DIAG live t_ms total_samples fifo_over | max_dev_mV_in_window A B C
+DIAG live     0       41 0 |     0     0     0
+DIAG live   250   125095 0 |    11    10    11
+DIAG live   500   250078 0 |    12    14    11
+DIAG live   750   375136 0 |    15    15    11
+DIAG live  1000   500100 0 |    14    17    13
+DIAG live  1250   625113 0 |    14    15    13
+DIAG live  1500   750066 0 |    13    13    11
+DIAG live  1750   875071 0 |    12    14    11
+DIAG live  2000  1000066 0 |    11    15    11
+DIAG live  2250  1125060 0 |    12    15    12
+DIAG live  2500  1250029 0 |    11    13    11
+DIAG live  2750  1375103 0 |    11    13    10
+DIAG live  3000  1500041 0 |    10    11    10
+DIAG live  3250  1625134 0 |    11    10    10
+DIAG live  3500  1750137 0 |    11    13     9
+DIAG live  3750  1875038 0 |    11    12    10
+DIAG live  4000  2000096 0 |    11    10    12
+DIAG live  4250  2125052 0 |    11    10    10
+DIAG live  4500  2250019 0 |    11    10    10
+DIAG live  4750  2375033 0 |    11    10    10
+DIAG live  5000  2500100 0 |    10    10    10
+DIAG live  5250  2625025 0 |    10    10    10
+DIAG live  5500  2750049 0 |    11    11    10
+DIAG live  5750  2875029 0 |    11    10    11
+DIAG live  6000  3000057 0 |    11    11    11
+DIAG live  6250  3125100 0 |    10    10    10
+DIAG live  6500  3250098 0 |    10    10    10
+DIAG live  6750  3375104 0 |    10    10     9
+DIAG live  7000  3500064 0 |    10    10    10
+DIAG live  7250  3625097 0 |    11    10    10
+DIAG live  7500  3750028 0 |    11    10    10
+DIAG live  7750  3875136 0 |    11    11    11
+DIAG live  8000  4000109 0 |    11    10    10
+DIAG live  8250  4125104 0 |    10    10    10
+DIAG live  8500  4250073 0 |    10    10     9
+DIAG live  8750  4375043 0 |    10    10     9
+DIAG live  9000  4500160 0 |    10    10     9
+DIAG live  9250  4625060 0 |    11    10    10
+DIAG live  9500  4750078 0 |    11    10     9
+DIAG live  9750  4875091 0 |    11    10    11
+DIAG live 10000  5000069 0 |    13    11     9
+DIAG total=5000069 elapsed_us=10000102 rate=500002 fifo_over=0
+DIAG stop abort_us=25 intr_seen=0x0 abort_timed_out=0
+DIAG base_counts 2063 2070 2066
+DIAG maxdev_mV 15 17 13
+DIAG done

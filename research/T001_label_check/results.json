@@ -1,0 +1,210 @@
+{
+  "id": "T001",
+  "test": "label_check",
+  "n_captures": 30,
+  "n_good": 27,
+  "n_flagged": 0,
+  "n_excluded_quality": 3,
+  "excluded": [
+    {
+      "capture_id": 2,
+      "reason": "not_quiet"
+    },
+    {
+      "capture_id": 7,
+      "reason": "not_quiet"
+    },
+    {
+      "capture_id": 28,
+      "reason": "not_quiet"
+    }
+  ],
+  "figures": [
+    {
+      "file": "figures/label_matrix.png",
+      "caption": "Which channel won, per tapped disc (rows) - good taps only. Correct wiring puts the counts on the diagonal. Left: first arrival (the verdict). Middle: largest amplitude in the first 1 ms after arrival. Right: largest whole-burst peak, normalised per channel."
+    },
+    {
+      "file": "figures/arrival_order.png",
+      "caption": "Onset of each channel relative to the first channel to respond, per tapped disc. The tapped disc should sit at 0 us; the others follow by a few hundred us (simple threshold onsets)."
+    },
+    {
+      "file": "figures/example_bursts.png",
+      "caption": "Typical burst for each tapped disc (median early amplitude), -6 to +12 ms around the 45 mV trigger, skew-corrected. The tap starts several ms before the trigger fires."
+    },
+    {
+      "file": "figures/excluded_example.png",
+      "caption": "Example of an excluded capture (cap_0002): the signal is already moving in the quiet window (shaded), so no reliable baseline or onset exists."
+    }
+  ],
+  "status": "fail",
+  "headline": "Label check FAIL - first arrival 22/27 (A 7/8, B 7/10, C 8/9); 3 of 30 captures excluded",
+  "criteria": {
+    "verdict": "first arrival",
+    "min_fraction": 0.8,
+    "min_taps_per_block": 5
+  },
+  "blocks": {
+    "A": {
+      "n_good": 8,
+      "enough_taps": true,
+      "first_matches": 7,
+      "first_counts": {
+        "A": 7,
+        "B": 0,
+        "C": 1
+      },
+      "early_amp_matches": 8,
+      "norm_peak_matches": 1,
+      "pass": true,
+      "median_arrival_after_first_us": {
+        "A": 0.0,
+        "B": 215.0,
+        "C": 352.0
+      },
+      "median_early_mV": {
+        "A": 40.2,
+        "B": 33.1,
+        "C": 32.2
+      },
+      "median_peak_mV": {
+        "A": 44.2,
+        "B": 51.1,
+        "C": 63.3
+      }
+    },
+    "B": {
+      "n_good": 10,
+      "enough_taps": true,
+      "first_matches": 7,
+      "first_counts": {
+        "A": 0,
+        "B": 7,
+        "C": 3
+      },
+      "early_amp_matches": 10,
+      "norm_peak_matches": 10,
+      "pass": false,
+      "median_arrival_after_first_us": {
+        "A": 399.0,
+        "B": 0.0,
+        "C": 335.0
+      },
+      "median_early_mV": {
+        "A": 27.0,
+        "B": 43.3,
+        "C": 37.7
+      },
+      "median_peak_mV": {
+        "A": 45.2,
+        "B": 63.3,
+        "C": 68.7
+      }
+    },
+    "C": {
+      "n_good": 9,
+      "enough_taps": true,
+      "first_matches": 8,
+      "first_counts": {
+        "A": 1,
+        "B": 0,
+        "C": 8
+      },
+      "early_amp_matches": 9,
+      "norm_peak_matches": 3,
+      "pass": true,
+      "median_arrival_after_first_us": {
+        "A": 602.0,
+        "B": 364.0,
+        "C": 0.0
+      },
+      "median_early_mV": {
+        "A": 23.1,
+        "B": 29.0,
+        "C": 42.9
+      },
+      "median_peak_mV": {
+        "A": 48.4,
+        "B": 51.7,
+        "C": 65.6
+      }
+    }
+  },
+  "early_amp_matches_total": 27,
+  "sensitivity_median_peak_mV": {
+    "A": 47.5,
+    "B": 55.5,
+    "C": 65.6
+  },
+  "sensitivity_rel_to_A": {
+    "A": 1.0,
+    "B": 1.169,
+    "C": 1.38
+  },
+  "noise_mV_median": {
+    "A": 1.89,
+    "B": 1.8,
+    "C": 1.82
+  },
+  "matrices": {
+    "first": [
+      [
+        7,
+        0,
+        1
+      ],
+      [
+        0,
+        7,
+        3
+      ],
+      [
+        1,
+        0,
+        8
+      ]
+    ],
+    "early_amp": [
+      [
+        8,
+        0,
+        0
+      ],
+      [
+        0,
+        10,
+        0
+      ],
+      [
+        0,
+        0,
+        9
+      ]
+    ],
+    "norm_peak": [
+      [
+        1,
+        1,
+        6
+      ],
+      [
+        0,
+        10,
+        0
+      ],
+      [
+        6,
+        0,
+        3
+      ]
+    ]
+  },
+  "summary_lines": [
+    "verdict = first arrival; good taps 27/30 (excluded: cap_0002 not_quiet, cap_0007 not_quiet, cap_0028 not_quiet)",
+    "near A: first 7/8, early amp 8/8, whole-burst norm peak 1/8; median arrival after first (us) A 0 B 215 C 352 -> PASS",
+    "near B: first 7/10, early amp 10/10, whole-burst norm peak 10/10; median arrival after first (us) A 399 B 0 C 335 -> no",
+    "near C: first 8/9, early amp 9/9, whole-burst norm peak 3/9; median arrival after first (us) A 602 B 364 C 0 -> PASS",
+    "median whole-burst peak mV A 48 B 56 C 66 (A:B:C 1.00:1.17:1.38)",
+    "median quiet-window noise mV A 1.9 B 1.8 C 1.8"
+  ]
+}

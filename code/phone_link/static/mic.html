@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HERD mic test</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 20px; background: #111; color: #eee; }
+  h1 { font-size: 1.3rem; margin: 0 0 12px; }
+  .status { padding: 10px 12px; border-radius: 8px; margin: 8px 0; font-size: 0.95rem; line-height: 1.4; }
+  .ok { background: #1d3b24; } .bad { background: #4a1c1c; } .info { background: #222; }
+  button { font-size: 1.1rem; padding: 14px 20px; border-radius: 10px; border: none; margin: 8px 8px 8px 0; color: #fff; }
+  button:disabled { opacity: 0.4; }
+  #start { background: #C6168D; } #stop { background: #555; }
+  .meter { height: 24px; background: #333; border-radius: 6px; overflow: hidden; margin: 12px 0; }
+  .meter > div { height: 100%; width: 0%; background: #C6168D; transition: width 60ms linear; }
+  code { background: #333; padding: 1px 4px; border-radius: 4px; word-break: break-all; }
+  label { display: block; margin: 10px 0; }
+  #stats { font-family: ui-monospace, monospace; font-size: 0.85rem; white-space: pre; color: #aaa; }
+</style>
+</head>
+<body>
+<h1>HERD mic test</h1>
+<div id="secure" class="status"></div>
+<label><input type="checkbox" id="proc"> Phone audio processing (echo cancel, noise suppression, auto gain)</label>
+<button id="start">Start mic</button><button id="stop" disabled>Stop</button>
+<div class="meter"><div id="level"></div></div>
+<div id="state" class="status info">Idle</div>
+<div id="stats"></div>
+
+<script>
+const TARGET_RATE = 16000;   // must match SAMPLE_RATE in mic_test.py
+const FRAME = 320;           // 20 ms at 16 kHz per WebSocket message
+
+const $ = id => document.getElementById(id);
+const setState = (text, cls = 'info') => { $('state').textContent = text; $('state').className = 'status ' + cls; };
+
+// ---- secure-context check (Chrome blocks the mic on plain http unless flagged) ----
+if (window.isSecureContext && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  $('secure').className = 'status ok';
+  $('secure').textContent = 'Secure context: yes - microphone allowed (' + location.protocol + ')';
+} else {
+  $('secure').className = 'status bad';
+  $('secure').innerHTML = 'Secure context: NO - Chrome will block the microphone here.<br>' +
+    'Fix: open <code>chrome://flags</code>, search "Insecure origins treated as secure", add <code>' +
+    location.origin + '</code>, set it to Enabled, then relaunch Chrome.';
+  $('start').disabled = true;
+}
+
+// ---- AudioWorklet: hands each 128-sample block of mic audio to the main thread ----
+const workletSrc = `
+class Tap extends AudioWorkletProcessor {
+  process(inputs) {
+    const ch = inputs[0][0];
+    if (ch) this.port.postMessage(ch.slice(0));
+    return true;
+  }
+}
+registerProcessor('tap', Tap);`;
+
+let ctx, stream, node, ws, wakeLock, statsTimer;
+let stopping = false;
+let inRate = 0, ratio = 1;
+let pos = 0, acc = 0, accN = 0;          // decimator state
+let out = new Int16Array(FRAME), outN = 0;
+let sent = 0, dropped = 0, t0 = 0;
+
+// Box-filter decimation from the context rate (usually 48 kHz) to 16 kHz.
+// Averaging each output period is a crude anti-alias filter - fine for speech.
+function handle(block) {
+  let sq = 0;
+  for (let i = 0; i < block.length; i++) {
+    const x = block[i];
+    sq += x * x;
+    acc += x; accN++; pos += 1;
+    if (pos >= ratio) {
+      pos -= ratio;
+      let v = acc / accN; acc = 0; accN = 0;
+      v = Math.max(-1, Math.min(1, v));
+      out[outN++] = v < 0 ? v * 0x8000 : v * 0x7FFF;
+      if (outN === FRAME) {
+        if (ws && ws.readyState === WebSocket.OPEN) { ws.send(out.buffer.slice(0)); sent += FRAME; }
+        else dropped += FRAME;
+        outN = 0;
+      }
+    }
+  }
+  const rms = Math.sqrt(sq / block.length);
+  const db = rms > 0 ? 20 * Math.log10(rms) : -100;
+  $('level').style.width = Math.max(0, Math.min(100, (db + 60) / 60 * 100)) + '%';
+}
+
+function openSocket() {
+  return new Promise((resolve, reject) => {
+    const proto = location.protocol === 'https:' ? 'wss://' : 'ws://';
+    ws = new WebSocket(proto + location.host + '/ws');
+    ws.binaryType = 'arraybuffer';
+    ws.onopen = () => resolve();
+    ws.onerror = () => reject(new Error('WebSocket failed - is the server running and reachable?'));
+    ws.onclose = () => { if (!stopping) setState('Disconnected from laptop', 'bad'); };
+  });
+}
+
+function sendText(obj) {
+  if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(obj));
+}
+
+$('start').onclick = async () => {
+  $('start').disabled = true;
+  stopping = false; sent = 0; dropped = 0; pos = 0; acc = 0; accN = 0; outN = 0;
+  try {
+    setState('Connecting to laptop...');
+    await openSocket();
+
+    setState('Asking for microphone...');
+    const proc = $('proc').checked;
+    stream = await navigator.mediaDevices.getUserMedia({ audio: {
+      channelCount: 1, echoCancellation: proc, noiseSuppression: proc, autoGainControl: proc } });
+
+    ctx = new AudioContext();
+    inRate = ctx.sampleRate;
+    ratio = inRate / TARGET_RATE;
+    if (ratio < 1) throw new Error('Mic sample rate below 16 kHz: ' + inRate);
+
+    const url = URL.createObjectURL(new Blob([workletSrc], { type: 'application/javascript' }));
+    await ctx.audioWorklet.addModule(url);
+    const src = ctx.createMediaStreamSource(stream);
+    node = new AudioWorkletNode(ctx, 'tap');
+    node.port.onmessage = e => handle(e.data);
+    src.connect(node);
+    const mute = ctx.createGain(); mute.gain.value = 0;   // keeps the worklet running, no sound out
+    node.connect(mute).connect(ctx.destination);
+
+    const track = stream.getAudioTracks()[0];
+    sendText({ type: 'hello', inRate, outRate: TARGET_RATE, processing: proc,
+               settings: track.getSettings ? track.getSettings() : {}, ua: navigator.userAgent });
+
+    try { wakeLock = await navigator.wakeLock.request('screen'); } catch (_) { wakeLock = null; }
+
+    t0 = performance.now();
+    statsTimer = setInterval(() => {
+      const el = (performance.now() - t0) / 1000;
+      $('stats').textContent =
+        'mic rate     ' + inRate + ' Hz -> ' + TARGET_RATE + ' Hz\n' +
+        'elapsed      ' + el.toFixed(1) + ' s\n' +
+        'sent         ' + (sent / TARGET_RATE).toFixed(1) + ' s of audio\n' +
+        'dropped      ' + (dropped / TARGET_RATE).toFixed(1) + ' s\n' +
+        'ws backlog   ' + (ws ? ws.bufferedAmount : 0) + ' bytes\n' +
+        'wake lock    ' + (wakeLock ? 'on' : 'off');
+    }, 500);
+
+    setState('Streaming - talk near the phone', 'ok');
+    $('stop').disabled = false;
+  } catch (err) {
+    setState('Error: ' + err.message, 'bad');
+    await stop();
+  }
+};
+
+async function stop() {
+  stopping = true;
+  clearInterval(statsTimer);
+  if (node) node.port.onmessage = null;
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  if (ctx) { try { await ctx.close(); } catch (_) {} }
+  if (ws && ws.readyState <= WebSocket.OPEN) ws.close();
+  if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+  ctx = stream = node = null;
+  $('level').style.width = '0%';
+  $('stop').disabled = true;
+  $('start').disabled = !window.isSecureContext;
+}
+
+$('stop').onclick = async () => { await stop(); setState('Stopped - recording saved on the laptop'); };
+
+// Report when Chrome hides the page (it may stop the mic in the background)
+document.addEventListener('visibilitychange', () => sendText({ type: 'visibility', state: document.visibilityState }));
+</script>
+</body>

@@ -1,0 +1,26 @@
+# T075 remount_knuckle_c
+
+- date: 2026-12-07 12:27
+- setup: C13
+- command: `py tap.py remount_knuckle_c --double --sweep 30 --taps 3 --dist 12 --tool knuckle --tags side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed --thr 40 --config C13`
+- mode: double tap (one ARMED = one double tap); discs used: ABC
+- blocks: angle=0 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed x3; angle=30 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed x3; angle=60 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed x3; angle=90 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed x3; angle=120 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed x3; angle=150 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed x3; angle=180 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed x3; angle=210 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed x3; angle=240 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed x3; angle=270 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed x3; angle=300 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed x3; angle=330 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed x3
+- capture: 166.7 kS/s per disc, snapshots pre 10 / post 15 ms around each tap; trigger on fast rises (sample minus the mean of the previous 2 ms) above 40 mV for 3 samples in a row
+- double tap: 2nd tap 100-400 ms after tap 1; ringing 'died' once every disc < 50 % of the trigger for 5 ms (report only); envelope 450 ms
+- code: files-78655f14f6 | cap-1.7a fs=500000 ring=30000 | 3.4.0; MicroPython v1.29.0 on 2026-08-24 | Pico heap free 73 KB
+
+## Summary (automatic)
+- 36 events, 32 double taps detected (2nd tap 100-400 ms after tap 1, fast-rise trigger 40 mV)  | discs used: ABC
+- Pico processing lag (max per event) ms 11 (11-18)  [overrun above 51 ms]
+- angle=0 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed: double 3/3 | gap ms 208 (104-234) | ringing died after ms 171 | tap1 first A3 B0 C0, lag A->B us 344 (218-404) | tap2 first A2 B0 C0, lag A->B us 290 (266-314)
+- angle=30 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed: double 3/3 | gap ms 238 (234-250) | ringing died after ms - | tap1 first A3 B0 C0, lag A->B us 212 (182-248) | tap2 first A3 B0 C0, lag A->B us 176 (134-236)
+- angle=60 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed: double 3/3 | gap ms 249 (238-251) | ringing died after ms 267 (200-334) | tap1 first A0 B3 C0, lag A->B us -94 (-100--76) | tap2 first A2 B1 C0, lag A->B us 20 (-82-206)
+- angle=90 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed: double 3/3 | gap ms 243 (236-248) | ringing died after ms 218 (203-233) | tap1 first A0 B3 C0, lag A->B us -292 (-1048--208) | tap2 first A0 B3 C0, lag A->B us -574 (-1024--208)
+- angle=120 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed: double 3/3 | gap ms 247 (244-252) | ringing died after ms 240 (239-242) | tap1 first A0 B3 C0, lag A->B us -388 (-754--316) | tap2 first A0 B3 C0, lag A->B us -544 (-1312--340)
+- angle=150 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed: double 3/3 | gap ms 259 (247-266) | ringing died after ms 304 (236-371) | tap1 first A0 B3 C0, lag A->B us -448 (-1486--442) | tap2 first A0 B3 C0, lag A->B us -550 (-1564--412)
+- angle=180 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed: double 2/3 | gap ms 255 (235-275) | ringing died after ms 234 (135-332) | tap1 first A0 B1 C1, lag A->B us -958 (-1618--298) | tap2 first A0 B2 C0, lag A->B us -1687 (-2530--844)
+- angle=210 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed: double 3/3 | gap ms 256 (221-256) | ringing died after ms 122 (76-169) | tap1 first A0 B3 C0, lag A->B us -1294 (-2392--442) | tap2 first A0 B3 C0, lag A->B us -724 (-1510--352)
+- angle=240 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed: double 3/3 | gap ms 217 (199-224) | ringing died after ms - | tap1 first A0 B0 C1, lag A->B us -820 | tap2 first A0 B1 C2, lag A->B us -838 (-1486--586)
+- angle=270 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed: double 3/3 | gap ms 242 (156-249) | ringing died after ms - | tap1 first A0 B0 C2, lag A->B us 350 (302-398) | tap2 first A0 B3 C0, lag A->B us -364 (-538--190)
+- angle=300 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed: double 1/3 | gap ms 231 | ringing died after ms 401 | tap1 first A3 B0 C0, lag A->B us 308 (248-344) | tap2 first A0 B0 C1, lag A->B us 44
+- angle=330 dist=12 tool=knuckle side=10 chA=P2b chB=P4 chC=P3 paper=holes remount=1 force=mixed: double 2/3 | gap ms 203 (153-253) | ringing died after ms - | tap1 first A3 B0 C0, lag A->B us 314 (260-326) | tap2 first A1 B0 C0, lag A->B us 188

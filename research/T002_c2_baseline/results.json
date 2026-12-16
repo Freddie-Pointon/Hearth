@@ -1,0 +1,110 @@
+{
+  "id": "T002",
+  "analysed": "2026-11-14T13:45:02",
+  "analysis_code_version": "files-442c586ae7",
+  "test": "c2_baseline",
+  "n_captures": 45,
+  "n_good": 45,
+  "n_flagged": 0,
+  "n_excluded_quality": 0,
+  "excluded": [],
+  "figures": [
+    {
+      "file": "figures/balance.png",
+      "caption": "Each disc's early amplitude (first 1 ms after arrival) when tapped beside it, median and IQR. Equal bars = balanced sensors."
+    },
+    {
+      "file": "figures/gain_window.png",
+      "caption": "Largest whole-burst peak of every good tap at G = 1, per block (log scale). Dashed/dotted lines: the peak that would clip at G = 5 and G = 11."
+    },
+    {
+      "file": "figures/pretrigger.png",
+      "caption": "Time from the first onset to the 30 mV trigger, all good taps. Must stay inside the usable pre-trigger (20 ms minus 3 ms quiet window)."
+    }
+  ],
+  "status": "fail",
+  "headline": "Balance 1.76 (target <= 1.15); 0 not_quiet; gain window G_min 6.2 to G_max 13.3",
+  "balance_ratio": 1.764,
+  "own_disc_early_mV": {
+    "A": 21.73,
+    "B": 12.32,
+    "C": 16.08
+  },
+  "first_arrival_beside_own": {
+    "A": "4/5",
+    "B": "0/5",
+    "C": "4/5"
+  },
+  "tap_start_before_trigger_ms": {
+    "median": 3.764,
+    "max": 14.168,
+    "usable": 17.0
+  },
+  "peaks_by_block": {
+    "beside A": {
+      "n": 5,
+      "median_peak_mV": 62.9,
+      "max_peak_mV": 71.6
+    },
+    "beside B": {
+      "n": 5,
+      "median_peak_mV": 62.2,
+      "max_peak_mV": 81.5
+    },
+    "beside C": {
+      "n": 5,
+      "median_peak_mV": 42.8,
+      "max_peak_mV": 46.1
+    },
+    "firm 15 cm": {
+      "n": 10,
+      "median_peak_mV": 40.0,
+      "max_peak_mV": 46.9
+    },
+    "firm 30 cm": {
+      "n": 10,
+      "median_peak_mV": 80.7,
+      "max_peak_mV": 112.5
+    },
+    "light 15 cm": {
+      "n": 10,
+      "median_peak_mV": 32.5,
+      "max_peak_mV": 41.3
+    }
+  },
+  "largest_peak_mV": 112.5,
+  "gain": {
+    "G_max": 13.33,
+    "G_min": 6.15,
+    "table": [
+      {
+        "G": 1,
+        "taps_clipping": 0,
+        "of": 45,
+        "light_15cm_median_mV": 33.0
+      },
+      {
+        "G": 5,
+        "taps_clipping": 0,
+        "of": 45,
+        "light_15cm_median_mV": 163.0
+      },
+      {
+        "G": 11,
+        "taps_clipping": 0,
+        "of": 45,
+        "light_15cm_median_mV": 358.0
+      }
+    ],
+    "assumptions": "usable swing 1500 mV; light taps target 200 mV"
+  },
+  "summary_lines": [
+    "good taps 45/45 (excluded: none)",
+    "balance (own-disc early amp, median mV) A 21.7 B 12.3 C 16.1 -> ratio 1.76 (no)",
+    "first arrival beside own disc A 4/5, B 0/5, C 4/5",
+    "tap start before trigger: median 3.8 ms, max 14.2 ms (usable 17 ms) -> PASS",
+    "peak per block (median / max mV) beside A 63/72; beside B 62/82; beside C 43/46; firm 15 cm 40/47; firm 30 cm 81/112; light 15 cm 32/41",
+    "gain window: G_max 13.3 (largest peak 112 mV), G_min 6.2 (light 15 cm median 33 mV)",
+    "at G: G=1 clips 0/45, light 15 cm ~33.0 mV; G=5 clips 0/45, light 15 cm ~163.0 mV; G=11 clips 0/45, light 15 cm ~358.0 mV"
+  ]
+}

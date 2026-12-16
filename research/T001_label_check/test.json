@@ -1,0 +1,40 @@
+{
+  "id": "T001",
+  "name": "label_check",
+  "title": "Label check - dry run of the whole loop",
+  "aim": "Dry run of the full test loop (capture -> observations -> entry -> workbook), and a check that each disc is wired to the channel it is labelled as: A = pin 31 (GP26), B = pin 32 (GP27), C = pin 34 (GP28).",
+  "procedure": [
+    "3 blocks, one per disc, tagged near=A, near=B, near=C (strength=firm). The suggested tag is offered at each block - just press Enter.",
+    "Per block: 10 firm fingertip taps ~1 cm outside that disc's outer edge, on the line from the triangle centre through the disc (i.e. just outside the triangle).",
+    "Each block arms 10 times automatically: tap ONCE per 'ARMED' and watch the line that follows (OK = the disc you tapped beside reacted first). The script waits ~1 s between taps so the desk settles.",
+    "Hands off the cables. If a tap goes wrong (lands on the tape, cable moved), remember its number and flag it with x after the block (flagged captures are kept but excluded)."
+  ],
+  "pass_criteria": [
+    "Per block, the tapped disc's channel responds FIRST (earliest onset) in >= 8/10 good taps.",
+    "Per block, the tapped disc's channel has the highest SENSITIVITY-NORMALISED peak in >= 8/10.",
+    "PASS = both criteria in all three blocks. Raw-peak matches are reported only (biased: C reads ~1.2-1.5x higher than A for the same tap)."
+  ],
+  "watch_for": [
+    "tape lifting or a disc shifting",
+    "leads brushed or pulled during a tap",
+    "tap landing on the tape instead of the desk",
+    "desk knocked, people walking past, chair moved"
+  ],
+  "config": "C1",
+  "code_version": "files-4ce9d38bc8",
+  "date": "2026-11-14",
+  "started": "2026-11-14T12:47:46",
+  "data_path": "C:\\IoT\\research\\tests\\T001_label_check",
+  "capture": {
+    "pre_ms": 10.0,
+    "post_ms": 40.0,
+    "thr_mv": 45.0,
+    "fs_agg": 500000.0,
+    "ring": 30000,
+    "fs_per_channel": 166666.6667,
+    "skew_us": 2.0
+  },
+  "firmware": "READY cap-1.0 fs=500000 ring=30000 | 3.4.0; MicroPython v1.29.0 on 2026-08-24",
+  "finished": "2026-11-14T12:49:33",
+  "n_captures": 30
+}

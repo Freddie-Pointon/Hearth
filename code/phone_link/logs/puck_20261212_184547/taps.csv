@@ -1,0 +1,3 @@
+event_id,t_rx,kind,angle_deg,tap1_deg,tap2_deg,disagree_deg,gap_ms,sharp_mV,process_ms,led_trigger,ack_ms,selected,led_ms
+1,1797101150.785,double,21.4,21.7,21.1,0.7,251,418,101,server reply (LED off),30.0,,
+2,1797101155.868,double,316.0,310.7,321.3,10.7,197,359,97,server reply (LED off),18.0,,

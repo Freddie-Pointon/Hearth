@@ -1,0 +1,101 @@
+{
+ "lead_s": -0.551,
+ "lead_from_n": 2,
+ "lead_spread_ms": 6.5,
+ "quiet": {
+  "U1": {
+   "n_windows": 1707,
+   "acc_p99": 0.10000000000000142,
+   "gyro_p99": 0.14142135623730953,
+   "acc_ge_0.2_pct": 0.4100761570005858,
+   "gyro_ge_0.5_pct": 0.0
+  },
+  "U2": {
+   "n_windows": 1706,
+   "acc_p99": 0.1999999999999993,
+   "gyro_p99": 0.223606797749979,
+   "acc_ge_0.2_pct": 1.6412661195779603,
+   "gyro_ge_0.5_pct": 0.23446658851113714
+  }
+ },
+ "taps": 12,
+ "felt_both_taps": {
+  "U1": {
+   "acc": [
+    240,
+    270,
+    330
+   ],
+   "gyro": [
+    0,
+    240,
+    270
+   ]
+  },
+  "U2": {
+   "acc": [],
+   "gyro": [
+    90,
+    120,
+    150,
+    180
+   ]
+  }
+ },
+ "phones": {
+  "U1": {
+   "angle_deg": 0,
+   "note": "case on"
+  },
+  "U2": {
+   "angle_deg": 120,
+   "note": "case on, object inside the case - poorer contact with the table"
+  }
+ },
+ "figures": [
+  {
+   "file": "response_vs_angle.png",
+   "caption": "Peak response of each phone at the two tap times, per tap spot"
+  },
+  {
+   "file": "timing_example.png",
+   "caption": "Raw phone signals around one double tap next to each phone"
+  },
+  {
+   "file": "mic_arrival.png",
+   "caption": "Tap-click arrival difference between the two phones' microphones vs the air-path geometry"
+  }
+ ],
+ "mic": {
+  "pair": "U2 - U1",
+  "offset_ms": 12.77,
+  "diff_range_ms": [
+   11.1,
+   15.6
+  ],
+  "corr_with_geometry": 0.956,
+  "max_abs_residual_ms": 0.86,
+  "rms_residual_ms": 0.39,
+  "level_diff_dB_range": [
+   -2.8,
+   4.7
+  ],
+  "click_peak_dBFS_range": [
+   -11.1,
+   -2.9
+  ]
+ },
+ "nearest_phone": {
+  "scored_spots": 10,
+  "ties": 2,
+  "motion_correct": 9,
+  "mic_correct": 9,
+  "motion_wrong_at": [
+   210
+  ],
+  "mic_wrong_at": [
+   270
+  ],
+  "mic_offset_learned_ms": 13.38
+ }
+}

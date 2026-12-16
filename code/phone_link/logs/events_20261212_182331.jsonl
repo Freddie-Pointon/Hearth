@@ -1,0 +1,16 @@
+{"t": 1797099811.07, "event": "server_start", "mode": "tunnel"}
+{"t": 1797099816.724, "event": "tunnel_up"}
+{"t": 1797099853.837, "event": "phone_new", "id": "d52a7dda-0bdf-4622-82c8-55b650eb7e65", "name": "U1"}
+{"t": 1797099853.838, "event": "phone_join", "id": "d52a7dda-0bdf-4622-82c8-55b650eb7e65", "name": "U1"}
+{"t": 1797099883.263, "event": "phone_visibility", "id": "d52a7dda-0bdf-4622-82c8-55b650eb7e65", "name": "U1", "state": "hidden"}
+{"t": 1797099887.336, "event": "phone_visibility", "id": "d52a7dda-0bdf-4622-82c8-55b650eb7e65", "name": "U1", "state": "visible"}
+{"t": 1797099889.016, "event": "phone_visibility", "id": "d52a7dda-0bdf-4622-82c8-55b650eb7e65", "name": "U1", "state": "hidden"}
+{"t": 1797099889.016, "event": "phone_leave", "id": "d52a7dda-0bdf-4622-82c8-55b650eb7e65", "name": "U1"}
+{"t": 1797099891.392, "event": "phone_join", "id": "d52a7dda-0bdf-4622-82c8-55b650eb7e65", "name": "U1"}
+{"t": 1797099954.294, "event": "phone_new", "id": "9328e601-8b3b-4f79-b5bb-67ec0b018c86", "name": "U2"}
+{"t": 1797099954.294, "event": "phone_join", "id": "9328e601-8b3b-4f79-b5bb-67ec0b018c86", "name": "U2"}
+{"t": 1797099980.677, "event": "phone_leave", "id": "d52a7dda-0bdf-4622-82c8-55b650eb7e65", "name": "U1"}
+{"t": 1797099982.651, "event": "phone_join", "id": "d52a7dda-0bdf-4622-82c8-55b650eb7e65", "name": "U1"}
+{"t": 1797100058.562, "event": "phone_leave", "id": "9328e601-8b3b-4f79-b5bb-67ec0b018c86", "name": "U2"}
+{"t": 1797100160.072, "event": "phone_leave", "id": "d52a7dda-0bdf-4622-82c8-55b650eb7e65", "name": "U1"}
+{"t": 1797100160.082, "event": "tunnel_exit", "code": 1}

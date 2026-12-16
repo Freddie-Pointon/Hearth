@@ -1,0 +1,47 @@
+{
+ "id": "T100",
+ "name": "phone_imu_sweep",
+ "date": "2026-12-12",
+ "config": "C19",
+ "aim": "Can a phone lying on the table feel a pen double tap next to it through Chrome's devicemotion sensors, clearly more than a phone further away? (Feasibility for calibration-free phone pairing.)",
+ "protocol": "Two phones at the far line, U1 at 0 deg, U2 at 120 deg (just outside the tap spot, flat, screen up, cases on). One firm pen double tap at every 30 deg from 0 to 330, anticlockwise, at the far line. Puck: puck_bridge.py (T099 settings), server.py --tunnel.",
+ "phones": {
+  "U1": {
+   "file": "data/U1_imu.csv",
+   "angle_deg": 0,
+   "note": "case on",
+   "audio": "data/U1_audio.wav"
+  },
+  "U2": {
+   "file": "data/U2_imu.csv",
+   "angle_deg": 120,
+   "note": "case on, object inside the case - poorer contact with the table",
+   "audio": "data/U2_audio.wav"
+  }
+ },
+ "true_angles_in_order": [
+  0,
+  30,
+  60,
+  90,
+  120,
+  150,
+  180,
+  210,
+  240,
+  270,
+  300,
+  330
+ ],
+ "sources": {
+  "server_log": "C:/IoT/code/phone_link/logs/events_20261212_215602.jsonl",
+  "puck_log": "C:/IoT/code/phone_link/logs/puck_20261212_215610/",
+  "recordings": "C:/IoT/code/phone_link/recordings/session_20261212_215602/"
+ },
+ "code": "phone_link server.py step 7, puck_bridge.py, analysis/phone_imu_sweep.py",
+ "geometry_assumed": {
+  "phone_radius_m": 0.45,
+  "tap_radius_m": 0.4,
+  "note": "far line taken as ~45 cm (T098/T099 far taps 40-50 cm), taps ~5 cm in front of the phones; only used for the expected arrival-time curve"
+ }
+}

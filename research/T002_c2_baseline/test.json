@@ -1,0 +1,40 @@
+{
+  "id": "T002",
+  "name": "c2_baseline",
+  "title": "C2 baseline - sensor balance and gain sizing",
+  "aim": "After swapping disc C and re-taping all three (config C2): check the discs respond equally, check the 20 ms pre-trigger catches the whole tap, and measure the largest and smallest realistic taps to size the op-amp gain (built Monday as C3).",
+  "procedure": [
+    "Blocks 1-3: 5 FIRM taps ~1 cm outside disc A, then B, then C (as in T001).",
+    "Block 4: 10 FIRM taps 15 cm from the triangle centre, in the direction of disc A.",
+    "Block 5: 10 FIRM taps 30 cm from the centre, same direction.",
+    "Block 6: 10 LIGHT taps 15 cm from the centre, same direction - your lightest realistic tap.",
+    "Tap once per ARMED. If a tap doesn't trigger, just tap again, and say roughly how many were missed at the end of that block."
+  ],
+  "pass_criteria": [
+    "Balance: each disc's early amplitude when tapped beside it, largest / smallest <= 1.15.",
+    "Pre-trigger: at most 1 capture excluded as not_quiet.",
+    "Gain range (G_min to G_max) is reported for information and decided in the entry."
+  ],
+  "watch_for": [
+    "missed (untriggered) taps - count them",
+    "cables moving",
+    "desk knocked"
+  ],
+  "config": "C2",
+  "code_version": "files-442c586ae7",
+  "date": "2026-11-14",
+  "started": "2026-11-14T13:41:08",
+  "data_path": "C:\\IoT\\research\\tests\\T002_c2_baseline",
+  "capture": {
+    "pre_ms": 20.0,
+    "post_ms": 30.0,
+    "thr_mv": 30.0,
+    "fs_agg": 500000.0,
+    "ring": 30000,
+    "fs_per_channel": 166666.6667,
+    "skew_us": 2.0
+  },
+  "firmware": "READY cap-1.0 fs=500000 ring=30000 | 3.4.0; MicroPython v1.29.0 on 2026-08-24",
+  "finished": "2026-11-14T13:45:00",
+  "n_captures": 45
+}

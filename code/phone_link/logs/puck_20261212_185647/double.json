@@ -1,0 +1,19 @@
+{
+  "pre_ms": 10.0,
+  "post_ms": 15.0,
+  "thr_mv": 30.0,
+  "fs_agg": 500000.0,
+  "ring": 30000,
+  "gap_ms": 400.0,
+  "rearm_pct": 50.0,
+  "env_ms": 450.0,
+  "quiet_ms": 5.0,
+  "min_gap_ms": 180.0,
+  "discs": "ABC",
+  "sharp_gate_mV": 50.0,
+  "side_cm": 10.0,
+  "ack_timeout_s": 0.3,
+  "led": false,
+  "firmware": "READY cap-1.7a fs=500000 ring=30000 | 3.4.0; MicroPython v1.29.0 on 2026-08-24",
+  "code": "files-fdce21b7dc"
+}

@@ -1,0 +1,4 @@
+{"t": 1797176546.256, "event": "server_start", "mode": "tunnel", "select": "motion", "win_ratio": 2.0, "lead_ratio": 1.5, "lone_ratio": 4.0, "tap_lead": 0.551, "tap_win": 0.1, "wait": 1.0}
+{"t": 1797176550.062, "event": "puck_online"}
+{"t": 1797176550.903, "event": "tunnel_up"}
+{"t": 1797176572.776, "event": "tunnel_exit", "code": 1}

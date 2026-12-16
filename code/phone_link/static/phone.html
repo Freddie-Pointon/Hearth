@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth - join the table</title>
+<link rel="stylesheet" href="/static/hearth.css">
+<style>
+  /* phone page (brand tokens in hearth.css): calm, one thing changes - whether it is your turn */
+  body { padding: 22px 20px 28px; max-width: 520px; margin: 0 auto; }
+  .brand { margin-bottom: 26px; }
+  .brand .wordmark { height: 20px; }
+  .brand .wordmark-text { font-size: 1.4rem; }
+  .brand .product { font-size: 1.05rem; }
+  h1 { font-size: 1.9rem; font-weight: 300; letter-spacing: 0.02em; margin: 0 0 6px; }
+  .sub { color: var(--ink-2); margin: 0 0 22px; }
+  label { display: block; font-size: 0.8rem; color: var(--ink-2); text-transform: uppercase; letter-spacing: var(--track); margin-bottom: 6px; }
+  .status { padding: 10px 14px; border-radius: 10px; margin: 14px 0; font-size: 0.92rem; line-height: 1.45; }
+  .ok { background: var(--card); color: var(--ink-2); } .info { background: var(--card); color: var(--ink-2); }
+  .bad { background: var(--bad-wash); color: var(--bad); } .warn { background: var(--warn-wash); color: var(--warn); }
+  input[type=text] { font-family: var(--font); font-size: 1.15rem; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line);
+                     background: var(--card); color: var(--ink); width: 100%; box-sizing: border-box; }
+  input[type=text]:focus { outline: none; border-color: var(--magenta); }
+  button { font-size: 1.05rem; padding: 14px 22px; border-radius: 999px; border: 1px solid transparent; margin: 14px 8px 0 0;
+           letter-spacing: var(--track); text-transform: uppercase; cursor: pointer; }
+  button:disabled { opacity: 0.4; }
+  .primary { background: var(--magenta); color: #fff; }
+  .secondary { background: var(--card); color: var(--ink); border-color: var(--line); }
+  .me { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; }
+  .dot { width: 22px; height: 22px; border-radius: 50%; flex: none; }
+  .me .name { font-size: 2rem; font-weight: 300; letter-spacing: 0.02em; word-break: break-word; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin: 16px 0; line-height: 1.5; }
+  .card h2 { font-size: 0.8rem; font-weight: 400; margin: 0 0 8px; color: var(--ink-2); text-transform: uppercase; letter-spacing: var(--track); }
+  #calState { font-size: 1.05rem; line-height: 1.45; }
+  #calCount { font-size: 3rem; font-weight: 300; text-align: center; margin: 8px 0; }
+  .pips { display: flex; justify-content: center; gap: 12px; margin: 6px 0 4px; }
+  .pip { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--magenta); }
+  .pip.on { background: var(--magenta); }
+  .small { color: var(--ink-2); font-size: 0.8rem; margin-top: 22px; line-height: 1.55; }
+  details summary { color: var(--ink-2); font-size: 0.85rem; margin-top: 18px; text-transform: uppercase; letter-spacing: var(--track); }
+  /* your turn: the only prominent, coloured element on the page */
+  .live { border-radius: 18px; padding: 26px 20px; margin: 4px 0 14px; text-align: center; transition: background 300ms, color 300ms; }
+  .live .head { display: block; font-size: 1.6rem; font-weight: 300; letter-spacing: 0.06em; text-transform: uppercase; }
+  .live .who { display: block; font-size: 0.95rem; margin-top: 6px; }
+  .live.on { background: var(--magenta); color: #fff; }
+  .live.on .who { color: rgba(255,255,255,0.88); }
+  .live.off { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+  .live.off .head { font-size: 1.15rem; color: var(--ink-2); }
+  .live.off .who { color: var(--ink-2); }
+  /* mic: a quiet status line, no moving meter (the laptop dashboard shows levels) */
+  .mic { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--ink-2); }
+  .mic .led { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); flex: none; }
+  .mic.on .led { background: var(--magenta); }
+  .mic.off { color: var(--bad); } .mic.off .led { background: var(--bad); }
+  #micFix { margin-top: 10px; }
+  .footer { margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="brand">
+  <img class="wordmark" src="/static/herd_logo.svg" alt="HERD"
+       onerror="this.replaceWith(Object.assign(document.createElement('span'), {className: 'wordmark-text', textContent: 'HERD'}))">
+  <span class="sep"></span>
+  <span class="product">Hearth</span>
+</div>
+<div id="joinHead">
+  <h1>Join the table</h1>
+  <p class="sub">Your phone becomes your microphone when it's your turn to speak.</p>
+</div>
+
+<div id="joinView">
+  <label for="name">Your name</label>
+  <input type="text" id="name" maxlength="24" autocomplete="name" placeholder="e.g. Freddie">
+  <button id="join" class="primary">Join</button>
+  <p class="small">Joining turns on this phone's microphone. Only the person whose turn it is gets passed on.</p>
+</div>
+
+<div id="liveView" class="hidden">
+  <div class="me"><div class="dot" id="dot"></div><div class="name" id="myName"></div></div>
+  <div id="live" class="live off"><span class="head" id="liveHead">Listening</span><span class="who" id="who">Double tap the table next to your phone to speak</span></div>
+  <div class="mic" id="mic"><span class="led"></span><span id="micState">Microphone starting...</span></div>
+  <div id="privacy" class="small hidden" style="margin:-4px 0 14px">Only the low hum of your voice (below 500 Hz) leaves this phone.</div>
+  <button id="micFix" class="primary hidden">Turn microphone on</button>
+
+  <div class="card" id="calCard">
+    <h2>Where is this phone?</h2>
+    <div id="calIdle">
+      <div id="calState">Not calibrated yet. Put the phone flat on the table in front of you, then press Calibrate.</div>
+      <button id="calibrate" class="primary">Calibrate</button>
+    </div>
+    <div id="calRun" class="hidden">
+      <div id="calState2">Tap the table with a pen right next to your phone, 3 times, slowly.</div>
+      <div id="calCount">0 / 3</div>
+      <div class="pips" id="pips"></div>
+      <button id="calCancel" class="secondary">Cancel</button>
+    </div>
+  </div>
+
+  <details>
+    <summary>Name and connection</summary>
+    <input type="text" id="newName" maxlength="24" placeholder="Change name" style="margin-top:10px">
+    <button id="rename" class="secondary">Rename</button>
+    <button id="leave" class="secondary">Leave</button>
+    <div id="micStats" class="small" style="margin-top:12px"></div>
+    <div id="imuState" class="small" style="margin-top:4px"></div>
+  </details>
+  <p class="small">Keep this page open with the screen on.</p>
+</div>
+
+<div id="status" class="status info">Not connected</div>
+<div id="secure" class="small"></div>
+<div class="footer">&copy; 2026 HERD</div>
+
+<script src="/static/haptic_dsp.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const setStatus = (text, cls = 'info') => { $('status').textContent = text; $('status').className = 'status ' + cls; };
+const store = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+const load = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+const WSPROTO = location.protocol === 'https:' ? 'wss://' : 'ws://';
+
+// ---- session token from the QR link ----
+const token = new URLSearchParams(location.search).get('t') || '';
+if (!token) { setStatus('No session code in this link - scan the QR code on the laptop.', 'bad'); $('join').disabled = true; }
+
+// ---- device id: random, kept in this browser so a reload rejoins as the same phone ----
+function newId() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+}
+let phoneId = load('herd_phone_id');
+if (!phoneId) { phoneId = newId(); store('herd_phone_id', phoneId); }
+
+$('name').value = load('herd_name') || '';
+$('secure').textContent = window.isSecureContext ? ''          // only worth saying when it's a problem
+  : 'Not a secure connection - Chrome will block the microphone on this address (see the Chrome flag step).';
+
+let ws = null, myName = '', leaving = false, retryTimer = null, wakeLock = null, joined = false;
+
+function send(obj) { if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(obj)); }
+
+// ======================================================================= mic ====
+// The mic is turned into 16 kHz mono, 20 ms frames. Every frame starts with a 12-byte header
+// (send time in ms as float64, sequence number as uint32, little-endian). Then, by the server's
+// audio format (sent in 'welcome'):
+//   haptic (default): processed on this phone by haptic_dsp.js - the Ohm stone's vibration
+//     signal at 1 kHz. + int16 level dB x10, int16 speech level dB x10, uint8 beats,
+//     uint8 flags (bit 0 = gate open), then 20 int16 samples. 58 bytes per frame.
+//   raw: 320 int16 samples of 16 kHz audio. 652 bytes per frame.
+const TARGET_RATE = 16000, FRAME = 320, HDR = 12, HAPTIC_EXTRA = 6;
+let audioFmt = null, chain = null;           // set from the server's 'welcome'
+function setAudioFormat(a) {
+  a = a || { format: 'raw' };
+  if (audioFmt && audioFmt.format === a.format && audioFmt.gate_db === a.gate_db) return;
+  audioFmt = a;
+  chain = a.format === 'haptic' ? new HearthDSP.HapticChain({ gateDb: a.gate_db }) : null;
+  micInfo.format = a.format;
+  micInfo.outRate = chain ? HearthDSP.OUT_RATE : TARGET_RATE;
+  micInfo.gate_db = chain ? a.gate_db : null;
+  $('privacy').classList.toggle('hidden', !chain);
+}
+const workletSrc = `
+class Tap extends AudioWorkletProcessor {
+  process(inputs) { const ch = inputs[0][0]; if (ch) this.port.postMessage(ch.slice(0)); return true; }
+}
+registerProcessor('tap', Tap);`;
+let actx = null, stream = null, audioWs = null, audioRetry = null, micInfo = {}, micReady = false;
+let ratio = 3, pos = 0, acc = 0, accN = 0, out = new Float32Array(FRAME), outN = 0, seq = 0;
+let sent = 0, sentBytes = 0, dropped = 0, levelDb = -100;
+
+function micStatus(text, state) {           // state: 'on' | 'off' | '' (starting)
+  $('micState').textContent = text;
+  $('mic').className = 'mic' + (state ? ' ' + state : '');
+  $('micFix').classList.toggle('hidden', state !== 'off');
+}
+
+async function startMic() {
+  if (actx) return;
+  try {
+    actx = new AudioContext();                      // created inside the Join tap
+    stream = await navigator.mediaDevices.getUserMedia({ audio: {
+      channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    if (actx.state === 'suspended') await actx.resume();
+    ratio = actx.sampleRate / TARGET_RATE;
+    const url = URL.createObjectURL(new Blob([workletSrc], { type: 'application/javascript' }));
+    await actx.audioWorklet.addModule(url);
+    const src = actx.createMediaStreamSource(stream);
+    const node = new AudioWorkletNode(actx, 'tap');
+    node.port.onmessage = e => onAudio(e.data);
+    src.connect(node);
+    const mute = actx.createGain(); mute.gain.value = 0;     // keeps the worklet running, no sound out
+    node.connect(mute).connect(actx.destination);
+    const track = stream.getAudioTracks()[0];
+    micInfo = { inRate: actx.sampleRate, processing: false, settings: track.getSettings ? track.getSettings() : {},
+                format: audioFmt ? audioFmt.format : null, outRate: micInfo.outRate, gate_db: micInfo.gate_db };
+    micStatus('Microphone on', 'on');
+    micReady = true;
+    if (joined) openAudio();
+  } catch (err) {
+    micStatus('Microphone off - ' + (err.name === 'NotAllowedError'
+      ? 'permission was not given' : err.message), 'off');
+    setStatus(err.name === 'NotAllowedError'
+      ? 'Allow the microphone for this page (tap the icon next to the address, then Permissions), then tap Turn microphone on.'
+      : 'Microphone not available: ' + err.message +
+        (window.isSecureContext ? '' : ' - this address is not secure, see the Chrome flag step.'), 'bad');
+    stopMic();
+  }
+}
+
+function stopMic() {
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  if (actx) actx.close().catch(() => {});
+  actx = stream = null; micReady = false;
+  clearTimeout(audioRetry);
+  if (audioWs) { audioWs.onclose = null; audioWs.close(1000); audioWs = null; }
+}
+
+// box-filter decimation from the context rate (usually 48 kHz) to 16 kHz
+function onAudio(block) {
+  let sq = 0;
+  for (let i = 0; i < block.length; i++) {
+    const x = block[i];
+    sq += x * x; acc += x; accN++; pos += 1;
+    if (pos >= ratio) {
+      pos -= ratio;
+      let v = acc / accN; acc = 0; accN = 0;
+      out[outN++] = Math.max(-1, Math.min(1, v));
+      if (outN === FRAME) { sendFrame(); outN = 0; }
+    }
+  }
+  const rms = Math.sqrt(sq / block.length);
+  levelDb = rms > 0 ? 20 * Math.log10(rms) : -100;
+}
+
+function sendFrame() {
+  if (!audioFmt) return;                       // format not known until the server welcomes us
+  const r = chain ? chain.process(out) : null; // runs every frame so its filters stay settled
+  const s = seq++;
+  if (!audioWs || audioWs.readyState !== WebSocket.OPEN || audioWs.bufferedAmount > 64000) { dropped++; return; }
+  let buf, dv;
+  if (r) {
+    buf = new ArrayBuffer(HDR + HAPTIC_EXTRA + r.samples.length * 2); dv = new DataView(buf);
+    dv.setInt16(12, Math.max(-1200, Math.round(r.levelDb * 10)), true);
+    dv.setInt16(14, Math.max(-1200, Math.round(r.speechDb * 10)), true);
+    dv.setUint8(16, r.beats); dv.setUint8(17, r.gateOpen ? 1 : 0);
+    new Int16Array(buf, HDR + HAPTIC_EXTRA).set(r.samples);
+  } else {
+    buf = new ArrayBuffer(HDR + FRAME * 2); dv = new DataView(buf);
+    const pcm = new Int16Array(buf, HDR);
+    for (let i = 0; i < FRAME; i++) { const v = out[i]; pcm[i] = v < 0 ? v * 0x8000 : v * 0x7FFF; }
+  }
+  dv.setFloat64(0, Date.now(), true);
+  dv.setUint32(8, s >>> 0, true);
+  audioWs.send(buf);
+  sent++; sentBytes += buf.byteLength;
+}
+
+function openAudio() {
+  clearTimeout(audioRetry);
+  if (!micReady || (audioWs && audioWs.readyState <= WebSocket.OPEN)) return;
+  audioWs = new WebSocket(WSPROTO + location.host + '/ws/audio?t=' + encodeURIComponent(token) + '&id=' + encodeURIComponent(phoneId));
+  audioWs.binaryType = 'arraybuffer';
+  audioWs.onopen = () => { audioWs.send(JSON.stringify(micInfo)); micStatus('Microphone on', 'on'); };
+  audioWs.onclose = () => {
+    if (leaving || !micReady) return;
+    micStatus('Microphone reconnecting...', '');
+    audioRetry = setTimeout(openAudio, 2000);
+  };
+}
+
+setInterval(() => {
+  $('micStats').textContent = actx ? ('mic ' + (micInfo.inRate || '?') + ' Hz -> ' +
+    (chain ? 'stone filter -> 1000 Hz | gate ' + (audioFmt.gate_db ? 'on' : 'off') : '16000 Hz') +
+    ' | ' + (sent ? (sentBytes / sent / 0.02 / 1000).toFixed(1) : '0') + ' kB/s | sent ' + (sent * 0.02).toFixed(0) +
+    ' s | not sent ' + (dropped * 0.02).toFixed(1) + ' s | backlog ' + (audioWs ? audioWs.bufferedAmount : 0) + ' bytes') : '';
+}, 1000);
+
+// ============================================================ motion sensor ====
+// Raw devicemotion samples, sent in batches every 100 ms (was 200 ms; shorter = the server can
+// decide sooner after a double tap):
+// [time ms (same clock as Date.now), accel incl. gravity x,y,z, accel without gravity x,y,z,
+//  rotation rate alpha,beta,gamma]. No permission prompt on Android Chrome (needs https).
+let imuBuf = [], imuOn = false, imuCount = 0;
+const r3 = v => (v == null ? null : Math.round(v * 1000) / 1000);
+function onMotion(e) {
+  const g = e.accelerationIncludingGravity || {}, a = e.acceleration || {}, r = e.rotationRate || {};
+  imuBuf.push([Math.round((performance.timeOrigin + e.timeStamp) * 10) / 10, r3(g.x), r3(g.y), r3(g.z),
+               r3(a.x), r3(a.y), r3(a.z), r3(r.alpha), r3(r.beta), r3(r.gamma)]);
+  imuCount++;
+}
+function startImu() {
+  if (imuOn || !('DeviceMotionEvent' in window)) return;
+  window.addEventListener('devicemotion', onMotion);
+  imuOn = true;
+}
+function stopImu() { window.removeEventListener('devicemotion', onMotion); imuOn = false; imuBuf = []; }
+setInterval(() => {
+  if (imuBuf.length && joined) { send({ type: 'imu', s: imuBuf }); }
+  imuBuf = [];
+}, 100);
+let imuLast = 0;
+setInterval(() => {
+  const hz = imuCount - imuLast; imuLast = imuCount;
+  $('imuState').textContent = !('DeviceMotionEvent' in window) ? 'Motion sensor: not available'
+    : imuOn ? (hz ? 'Motion sensor: ' + hz + ' Hz' : 'Motion sensor: no data (needs a secure connection)') : '';
+}, 1000);
+
+// ============================================================== end session ====
+// When the laptop stops (or can't be reached for 30 s), switch everything off rather
+// than retrying forever with the mic on. A new server run has a new QR code anyway.
+let lostSince = null;
+function endSession(why) {
+  leaving = true; joined = false; clearTimeout(retryTimer);
+  stopMic(); stopImu();
+  if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+  showJoin();
+  setStatus(why + ' - microphone off. Scan the QR code on the laptop to join again.', 'bad');
+}
+
+// =============================================================== calibration ====
+function showCalibrated(angle, note) {
+  $('calRun').classList.add('hidden'); $('calIdle').classList.remove('hidden');
+  if (angle == null) {
+    $('calState').textContent = note || 'Not calibrated yet. Put the phone flat on the table in front of you, then press Calibrate.';
+    $('calibrate').textContent = 'Calibrate';
+  } else {
+    $('calState').textContent = (note ? note + ' ' : '') + 'This phone is at ' + Math.round(angle) +
+      '° around the puck. If you move it, calibrate again.';
+    $('calibrate').textContent = 'Calibrate again';
+  }
+}
+let calAngle = null, selectMode = 'calibration';
+function showCalRunning(n, need) {
+  $('calIdle').classList.add('hidden'); $('calRun').classList.remove('hidden');
+  $('calCount').textContent = n + ' / ' + need;
+  const pips = $('pips'); pips.replaceChildren();
+  for (let i = 0; i < need; i++) { const p = document.createElement('div'); p.className = 'pip' + (i < n ? ' on' : ''); pips.appendChild(p); }
+}
+
+function showLive(live, speaker) {
+  $('live').className = 'live ' + (live ? 'on' : 'off');
+  $('liveHead').textContent = live ? "You're on" : 'Listening';
+  $('who').textContent = live ? 'Speak when the light turns to you'
+    : (speaker ? speaker + ' is speaking' : 'Double tap the table next to your phone to speak');
+}
+
+// ================================================================== control ====
+function connect() {
+  clearTimeout(retryTimer);
+  ws = new WebSocket(WSPROTO + location.host + '/ws/phone?t=' + encodeURIComponent(token));
+  ws.onopen = () => send({ type: 'join', id: phoneId, name: myName, ua: navigator.userAgent });
+  ws.onmessage = e => {
+    let m; try { m = JSON.parse(e.data); } catch (_) { return; }
+    switch (m.type) {
+      case 'welcome':
+        joined = true; lostSince = null;
+        setAudioFormat(m.audio);
+        myName = m.name; store('herd_name', m.name);
+        $('myName').textContent = m.name;
+        $('dot').style.background = m.colour;
+        $('joinView').classList.add('hidden'); $('joinHead').classList.add('hidden'); $('liveView').classList.remove('hidden');
+        calAngle = m.angle; showCalibrated(calAngle);
+        selectMode = m.select || 'calibration';
+        $('calCard').classList.toggle('hidden', selectMode === 'motion');
+        showLive(m.live, m.speaker);
+        setStatus('Connected to the table', 'ok');
+        openAudio();                                  // needs the server to know us first
+        break;
+      case 'selection':
+        showLive(m.live, m.speaker);
+        break;
+      case 'ping':
+        // echo the laptop's times back with this phone's clock -> round trip + clock offset
+        send({ type: 'pong', t: m.t, st: m.st, pt: Date.now() / 1000 });
+        break;
+      case 'cal_start': showCalRunning(0, m.need); break;
+      case 'cal_progress': showCalRunning(m.n, m.need); break;
+      case 'cal_done':
+        calAngle = m.angle;
+        showCalibrated(calAngle, 'Calibrated.');
+        setStatus('Calibrated - taps within ' + Math.round(m.spread) + '° of their average', 'ok');
+        break;
+      case 'cal_failed':
+        showCalibrated(calAngle, 'Calibration did not work: ' + m.reason + '.');
+        setStatus('Calibration did not work - press Calibrate to try again', 'warn');
+        break;
+      case 'cal_busy':
+        setStatus(m.by + ' is calibrating right now - try again in a few seconds', 'warn');
+        break;
+      case 'cal_cleared':
+        calAngle = null; showCalibrated(null, 'The laptop cleared this phone\'s position. Press Calibrate.');
+        break;
+    }
+  };
+  ws.onclose = e => {
+    joined = false;
+    if (leaving) return;
+    if (e.code === 4001) { setStatus('This link has expired - scan the QR code on the laptop again.', 'bad'); stopMic(); stopImu(); showJoin(); return; }
+    if (e.code === 4003) { setStatus('This phone was connected again from another tab. You can close this one.', 'bad'); stopMic(); stopImu(); return; }
+    if (e.code === 1001) { endSession('The laptop ended the session'); return; }
+    if (lostSince === null) lostSince = Date.now();
+    if (Date.now() - lostSince > 30000) { endSession('Lost the connection to the laptop'); return; }
+    setStatus('Connection lost - reconnecting...', 'warn');
+    retryTimer = setTimeout(connect, 2000);
+  };
+}
+
+function showJoin() { $('liveView').classList.add('hidden'); $('joinView').classList.remove('hidden'); $('joinHead').classList.remove('hidden'); }
+
+async function keepAwake() {
+  try { if ('wakeLock' in navigator && document.visibilityState === 'visible') wakeLock = await navigator.wakeLock.request('screen'); }
+  catch (_) { wakeLock = null; }
+}
+
+$('micFix').onclick = () => { stopMic(); setStatus('Turning the microphone on...'); startMic(); };   // a tap, so the browser may ask again
+
+$('join').onclick = () => {
+  myName = $('name').value.trim() || 'Guest';
+  leaving = false;
+  setStatus('Connecting...');
+  startMic();                                       // must start inside the tap
+  startImu();
+  connect();
+  keepAwake();
+};
+
+$('calibrate').onclick = () => send({ type: 'calibrate' });
+$('calCancel').onclick = () => send({ type: 'cal_cancel' });
+
+$('rename').onclick = () => {
+  const n = $('newName').value.trim();
+  if (n) { send({ type: 'rename', name: n }); $('newName').value = ''; }
+};
+
+$('leave').onclick = () => {
+  leaving = true; joined = false; clearTimeout(retryTimer);
+  stopMic(); stopImu();
+  if (ws) ws.close(1000);
+  if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+  showJoin(); setStatus('You left the table - microphone off');
+};
+
+document.addEventListener('visibilitychange', () => {
+  send({ type: 'visibility', state: document.visibilityState });
+  if (document.visibilityState === 'visible' && !leaving && ws) keepAwake();
+});
+</script>
+</body>
+</html>

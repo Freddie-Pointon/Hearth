@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="375" viewBox="0 0 680 375" font-family="Arial, Helvetica, sans-serif">
+<title>Gain stage on channels A and B (planned config after C7), 18 Nov 2026</title>
+<rect width="680" height="375" fill="#ffffff"/>
+<text x="240" y="25" font-size="12" fill="#5F5E5A" text-anchor="middle">Channel A to Pico pin 31</text>
+<text x="465" y="25" font-size="12" fill="#5F5E5A" text-anchor="middle">Channel B to Pico pin 32</text>
+<rect x="165" y="40" width="350" height="70" rx="4" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="340" y="59" font-size="14" font-weight="bold" fill="#444441" text-anchor="middle">MCP6004 (notch left)</text>
+<g font-size="12" fill="#444441" text-anchor="middle">
+<text x="190" y="80">1</text><text x="190" y="100">OUT</text>
+<text x="240" y="80">2</text><text x="240" y="100">-IN</text>
+<text x="290" y="80">3</text><text x="290" y="100">+IN</text>
+<text x="340" y="80">4</text><text x="340" y="100">VDD</text>
+<text x="390" y="80">5</text><text x="390" y="100">+IN</text>
+<text x="440" y="80">6</text><text x="440" y="100">-IN</text>
+<text x="490" y="80">7</text><text x="490" y="100">OUT</text></g>
+<path d="M165 67 A8 8 0 0 1 165 83" fill="none" stroke="#5F5E5A" stroke-width="1"/>
+<g fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5">
+<rect x="182" y="125" width="16" height="110" rx="3"/><rect x="232" y="125" width="16" height="110" rx="3"/><rect x="282" y="125" width="16" height="110" rx="3"/><rect x="332" y="125" width="16" height="110" rx="3"/><rect x="382" y="125" width="16" height="110" rx="3"/><rect x="432" y="125" width="16" height="110" rx="3"/><rect x="482" y="125" width="16" height="110" rx="3"/>
+<rect x="102" y="125" width="16" height="110" rx="3"/><rect x="562" y="125" width="16" height="110" rx="3"/></g>
+<g fill="#888780">
+<circle cx="190" cy="135" r="2.5"/><circle cx="190" cy="157" r="2.5"/><circle cx="190" cy="179" r="2.5"/><circle cx="190" cy="201" r="2.5"/><circle cx="190" cy="223" r="2.5"/>
+<circle cx="240" cy="135" r="2.5"/><circle cx="240" cy="157" r="2.5"/><circle cx="240" cy="179" r="2.5"/><circle cx="240" cy="201" r="2.5"/><circle cx="240" cy="223" r="2.5"/>
+<circle cx="290" cy="135" r="2.5"/><circle cx="290" cy="157" r="2.5"/><circle cx="290" cy="179" r="2.5"/><circle cx="290" cy="201" r="2.5"/><circle cx="290" cy="223" r="2.5"/>
+<circle cx="340" cy="135" r="2.5"/><circle cx="340" cy="157" r="2.5"/><circle cx="340" cy="179" r="2.5"/><circle cx="340" cy="201" r="2.5"/><circle cx="340" cy="223" r="2.5"/>
+<circle cx="390" cy="135" r="2.5"/><circle cx="390" cy="157" r="2.5"/><circle cx="390" cy="179" r="2.5"/><circle cx="390" cy="201" r="2.5"/><circle cx="390" cy="223" r="2.5"/>
+<circle cx="440" cy="135" r="2.5"/><circle cx="440" cy="157" r="2.5"/><circle cx="440" cy="179" r="2.5"/><circle cx="440" cy="201" r="2.5"/><circle cx="440" cy="223" r="2.5"/>
+<circle cx="490" cy="135" r="2.5"/><circle cx="490" cy="157" r="2.5"/><circle cx="490" cy="179" r="2.5"/><circle cx="490" cy="201" r="2.5"/><circle cx="490" cy="223" r="2.5"/>
+<circle cx="110" cy="135" r="2.5"/><circle cx="110" cy="157" r="2.5"/><circle cx="110" cy="179" r="2.5"/><circle cx="110" cy="201" r="2.5"/><circle cx="110" cy="223" r="2.5"/>
+<circle cx="570" cy="135" r="2.5"/><circle cx="570" cy="157" r="2.5"/><circle cx="570" cy="179" r="2.5"/><circle cx="570" cy="201" r="2.5"/><circle cx="570" cy="223" r="2.5"/></g>
+<text x="110" y="117" font-size="12" fill="#5F5E5A" text-anchor="middle">free column</text>
+<text x="570" y="117" font-size="12" fill="#5F5E5A" text-anchor="middle">free column</text>
+<path d="M190 135 Q215 118 240 135" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M209 121 L221 133 M221 121 L209 133" fill="none" stroke="#D85A30" stroke-width="1.5"/>
+<path d="M440 135 Q465 118 490 135" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M459 121 L471 133 M471 121 L459 133" fill="none" stroke="#D85A30" stroke-width="1.5"/>
+<g stroke="#1D9E75" stroke-width="1.5" fill="none">
+<path d="M190 179 L204 179 M226 179 L240 179"/><path d="M440 179 L454 179 M476 179 L490 179"/>
+<path d="M240 223 L240 260 L176 260 M150 260 L110 260 L110 223"/><path d="M440 223 L440 260 L520 260 M546 260 L570 260 L570 223"/>
+<path d="M110 157 L70 157 L70 220 M70 228 L70 296"/><path d="M570 157 L610 157 L610 220 M610 228 L610 296"/></g>
+<g fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5">
+<rect x="204" y="174" width="22" height="10" rx="2"/><rect x="454" y="174" width="22" height="10" rx="2"/>
+<rect x="150" y="255" width="26" height="10" rx="2"/><rect x="520" y="255" width="26" height="10" rx="2"/></g>
+<g stroke="#1D9E75" stroke-width="2.5"><path d="M58 220 L82 220 M58 228 L82 228"/><path d="M598 220 L622 220 M598 228 L622 228"/></g>
+<g font-size="12" fill="#085041" text-anchor="middle">
+<text x="215" y="166">47k</text><text x="465" y="166">47k</text><text x="163" y="282">10k</text><text x="533" y="282">10k</text></g>
+<text x="52" y="228" font-size="12" fill="#085041" text-anchor="end">104</text>
+<text x="628" y="228" font-size="12" fill="#085041">104</text>
+<g fill="#1D9E75"><circle cx="190" cy="179" r="3"/><circle cx="240" cy="179" r="3"/><circle cx="240" cy="223" r="3"/><circle cx="110" cy="223" r="3"/><circle cx="110" cy="157" r="3"/><circle cx="440" cy="179" r="3"/><circle cx="490" cy="179" r="3"/><circle cx="440" cy="223" r="3"/><circle cx="570" cy="223" r="3"/><circle cx="570" cy="157" r="3"/></g>
+<rect x="40" y="296" width="600" height="20" rx="4" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="340" y="310" font-size="12" fill="#444441" text-anchor="middle">- rail (GND)</text>
+<path d="M60 350 L90 350" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="98" y="354" font-size="12" fill="#5F5E5A">Remove existing jumper</text>
+<rect x="300" y="345" width="22" height="10" rx="2" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="330" y="354" font-size="12" fill="#5F5E5A">New part</text>
+<text x="420" y="354" font-size="12" fill="#5F5E5A">Pins 3, 4, 5 untouched</text>
+</svg>

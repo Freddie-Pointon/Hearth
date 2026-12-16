@@ -1,0 +1,7 @@
+# generated locally, not part of the submission
+__pycache__/
+*.pyc
+*.mpy
+research/workbook.html
+*.wav
+.env

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hearth - dashboard</title>
+<link rel="stylesheet" href="/static/hearth.css">
+<style>
+  /* dashboard layout (brand tokens in hearth.css) */
+  header { display: flex; align-items: center; gap: 16px; padding: 18px 28px; border-bottom: 1px solid var(--line); }
+  .badge { font-size: 0.72rem; letter-spacing: var(--track); text-transform: uppercase; padding: 4px 9px;
+           border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); background: var(--card); }
+  .badge.tunnel { border-color: var(--ink-3); color: var(--ink); }
+  .badge.on { border-color: var(--magenta); color: var(--magenta-ink); }
+  .badge.off { border-color: var(--bad); color: var(--bad); background: var(--bad-wash); }
+  .badge.flash { border-color: var(--magenta); color: var(--ink); background: var(--magenta-wash); transition: background 600ms; }
+  #conn { margin-left: auto; font-size: 0.8rem; color: var(--ink-2); letter-spacing: var(--track); text-transform: uppercase; }
+  #conn.down { color: var(--bad); }
+  main { display: grid; grid-template-columns: 340px 1fr; gap: 28px; padding: 28px; align-items: start; }
+  .col { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .card h2 { font-size: 0.85rem; font-weight: 400; margin: 0 0 14px; color: var(--ink-2);
+             text-transform: uppercase; letter-spacing: var(--track); }
+  .qrbox { background: #FFFFFF; border: 1px solid var(--line); border-radius: 10px; padding: 12px;   /* QR stays black on white */
+           display: flex; justify-content: center; align-items: center; min-height: 260px; }
+  .qrbox img { width: 260px; height: 260px; }
+  .qrbox .wait { color: #8F8F8D; }
+  #url { font-family: var(--mono); font-size: 0.72rem; word-break: break-all; color: var(--ink-2); margin-top: 10px; }
+  .hint { font-size: 0.8rem; color: var(--ink-2); margin-top: 10px; line-height: 1.55; }
+
+  /* table view */
+  .tableview { display: flex; gap: 28px; flex-wrap: wrap; }
+  #table { width: 360px; height: 360px; cursor: crosshair; flex: none; user-select: none; }
+  .tapinfo { flex: 1; min-width: 240px; }
+  #last { font-size: 3rem; font-weight: 300; letter-spacing: 0.02em; line-height: 1.1; }
+  #lastsub { color: var(--ink-2); font-size: 0.82rem; margin: 2px 0 16px; }
+  .rot { color: var(--ink-2); font-size: 0.8rem; }
+  .rot button { font-size: 0.78rem; padding: 4px 10px; margin-left: 6px; border-radius: 999px; border: 1px solid var(--line);
+                background: var(--card); color: var(--ink); cursor: pointer; }
+  .rot button:hover, .forget:hover { border-color: var(--ink-3); }
+  #taplog { font-family: var(--mono); font-size: 0.76rem; color: var(--ink-2); margin-top: 14px; line-height: 1.75; }
+  #taplog div:first-child { color: var(--ink); }
+  #taplog .sim { color: var(--ink-3); }
+  .speak { border-radius: 12px; padding: 14px 18px; margin-bottom: 14px; font-size: 1.5rem; font-weight: 300;
+           letter-spacing: 0.02em; border: 1px solid var(--line); }
+  .speak.on { background: var(--magenta-wash); border-color: var(--magenta); border-left: 6px solid var(--magenta); }
+  .speak.none { background: var(--wash); color: var(--ink-2); }
+  .speak small { display: block; font-size: 0.8rem; font-weight: 400; letter-spacing: 0; color: var(--ink-2); margin-top: 4px; }
+  #listen { font-size: 0.8rem; color: var(--ink-2); margin: -4px 0 14px; word-break: break-all; }
+  .mbar { height: 6px; background: var(--wash); border-radius: 3px; overflow: hidden; margin-top: 6px; max-width: 320px; }
+  .mbar > div { height: 100%; width: 0%; background: var(--magenta); transition: width 200ms linear; }
+  #felt { font-size: 0.84rem; margin: 0 0 14px; line-height: 1.7; }
+  #felt .fh { color: var(--ink-2); }
+  #felt .fb { display: inline-block; height: 6px; background: var(--magenta); border-radius: 3px; vertical-align: middle; margin: 0 8px; }
+  .calbanner { background: var(--warn-wash); color: var(--warn); border-radius: 10px; padding: 8px 12px; margin-bottom: 12px; }
+  @keyframes pulse { from { r: 9; opacity: 1; } to { r: 26; opacity: 0; } }
+  .pulse { animation: pulse 0.9s ease-out forwards; }
+
+  /* phones */
+  #count { color: var(--ink-2); }
+  .phone { display: grid; grid-template-columns: 18px 1fr auto; gap: 14px; align-items: center;
+           padding: 14px 0; border-top: 1px solid var(--line); }
+  .phone:first-child { border-top: none; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; }
+  .pname { font-size: 1.25rem; font-weight: 300; letter-spacing: 0.02em; word-break: break-word; }
+  .meta { font-size: 0.78rem; color: var(--ink-2); margin-top: 3px; }
+  .state { font-size: 0.72rem; letter-spacing: var(--track); text-transform: uppercase; padding: 3px 9px;
+           border-radius: 999px; white-space: nowrap; border: 1px solid var(--line); }
+  .s-online { border-color: var(--ink-3); color: var(--ink); }
+  .s-hidden, .s-stale { border-color: var(--warn); color: var(--warn); background: var(--warn-wash); }
+  .s-offline { color: var(--ink-2); background: var(--wash); }
+  .s-nomic { border-color: var(--bad); color: var(--bad); background: var(--bad-wash); margin-right: 8px; }
+  .forget { margin-left: 8px; font-size: 0.72rem; letter-spacing: var(--track); text-transform: uppercase; padding: 3px 9px;
+            border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); cursor: pointer; }
+  .empty { color: var(--ink-2); padding: 20px 0; }
+  .meta.nomic { color: var(--bad); }
+  .footer { padding: 0 28px 24px; }
+  .h2sub { text-transform: none; letter-spacing: 0; color: var(--ink-2); opacity: 0.7; margin-left: 6px; }
+  .balance { display: flex; gap: 18px; align-items: center; }
+  #pie { width: 120px; height: 120px; flex: none; }
+  #ballegend { font-size: 0.84rem; line-height: 1.8; min-width: 0; }
+  #ballegend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+  #ballegend .now { color: var(--magenta-ink); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img class="wordmark" src="/static/herd_logo.svg" alt="HERD"
+         onerror="this.replaceWith(Object.assign(document.createElement('span'), {className: 'wordmark-text', textContent: 'HERD'}))">
+    <span class="sep"></span>
+    <span class="product">Hearth</span>
+  </div>
+  <span id="mode" class="badge">-</span>
+  <span id="puck" class="badge off">Hearth offline</span>
+  <span id="hmode" class="badge hidden"></span>
+  <span id="conn">connecting...</span>
+</header>
+<main>
+  <div class="col">
+    <section class="card">
+      <h2>Scan to join</h2>
+      <div class="qrbox" id="qrbox"><span class="wait">Waiting for address...</span></div>
+      <div id="url"></div>
+      <div id="hint" class="hint"></div>
+    </section>
+    <section class="card">
+      <h2>Talk balance <span class="h2sub">time each mic was selected</span></h2>
+      <div class="balance">
+        <svg id="pie" viewBox="0 0 120 120"></svg>
+        <div id="ballegend"></div>
+      </div>
+      <div class="hint" id="balsince"></div>
+      <div class="rot" style="margin-top:10px"><button id="balreset">reset</button></div>
+    </section>
+  </div>
+  <div class="col">
+    <section class="card">
+      <h2>Table</h2>
+      <div class="tableview">
+        <svg id="table" viewBox="0 0 360 360"></svg>
+        <div class="tapinfo">
+          <div id="speak" class="speak none">Nobody selected yet<small>Double tap next to a calibrated phone</small></div>
+          <div id="listen">No phone audio yet</div>
+          <div id="calbanner" class="calbanner hidden"></div>
+          <div id="last">-</div>
+          <div id="lastsub">no taps yet</div>
+          <div id="felt"></div>
+          <div class="rot">Rotate view:
+            <button id="rotL">&#8634; 15&deg;</button><button id="rotR">&#8635; 15&deg;</button><button id="rot0">reset</button>
+          </div>
+          <div class="hint">Click the table = simulated double tap, Shift+click = simulated single tap.
+            Angles: 0&deg; = towards disc A, anticlockwise seen from above (B 120&deg;, C 240&deg;).
+            Rotate the view until it matches the real table from where the laptop sits.</div>
+          <div id="taplog"></div>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Phones <span id="count"></span></h2>
+      <div id="phones"><div class="empty">No phones yet - scan the QR code with a phone.</div></div>
+    </section>
+  </div>
+</main>
+<div class="footer">&copy; 2026 HERD</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const SVGNS = 'http://www.w3.org/2000/svg';
+const CX = 180, CY = 180, R_RING = 150, R_PUCK = 42;
+const store = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+const load = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+
+let ws = null, lastUrl = undefined, taps = [], viewRot = parseFloat(load('herd_view_rot') || '0') || 0;
+let lastState = null, lastAudio = null, micRefs = new Map();
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;   // textContent: names are user input
+  return e;
+}
+function sv(tag, attrs, parent) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+// puck angle (0 = towards A, anticlockwise from above) -> screen point
+function xy(deg, r) {
+  const a = (deg + viewRot) * Math.PI / 180;
+  return [CX + r * Math.cos(a), CY - r * Math.sin(a)];
+}
+function fmtTime(s) {
+  if (s == null) return '';
+  const m = Math.floor(s / 60), r = s % 60;
+  return m >= 60 ? Math.floor(m / 60) + 'h ' + (m % 60) + 'm' : m + ':' + String(r).padStart(2, '0');
+}
+function clock(t) { return new Date(t * 1000).toLocaleTimeString([], { hour12: false }); }
+
+// ---------------------------------------------------------------- table view ----
+let tapLayer = null, phoneLayer = null;
+
+// ring sector between angles a0..a1 (puck frame), radii r0..r1
+function sector(a0, a1, r0, r1) {
+  const [x0, y0] = xy(a0, r1), [x1, y1] = xy(a1, r1), [x2, y2] = xy(a1, r0), [x3, y3] = xy(a0, r0);
+  const big = (a1 - a0) > 180 ? 1 : 0;
+  return `M ${x3} ${y3} L ${x0} ${y0} A ${r1} ${r1} 0 ${big} 0 ${x1} ${y1} L ${x2} ${y2} A ${r0} ${r0} 0 ${big} 1 ${x3} ${y3} Z`;
+}
+
+function drawPhones() {
+  if (!phoneLayer || !lastState) return;
+  phoneLayer.replaceChildren();
+  const zone = lastState.zone_deg || 60;
+  const selId = lastState.selection ? lastState.selection.id : null;
+  const motion = lastState.select_mode === 'motion';
+  const placed = lastState.phones.map(p => ({ p, ang: motion ? p.learned : p.angle })).filter(x => x.ang != null);
+  const angs = placed.map(x => x.ang);
+  // each zone ends halfway to its neighbours (capped at the zone half-width), so zones never overlap
+  const halfGap = (a, dir) => {
+    let g = 360;
+    for (const b of angs) { const d = ((dir * (b - a)) % 360 + 360) % 360; if (d > 0 && d < g) g = d; }
+    return Math.min(zone, g / 2);
+  };
+  for (const { p, ang } of placed) {
+    const op = p.online ? 1 : 0.35, sel = p.id === selId;
+    sv('path', { d: sector(ang - halfGap(ang, -1), ang + halfGap(ang, 1), R_PUCK, R_RING), fill: p.colour,
+                 opacity: (sel ? 0.24 : 0.08) * op }, phoneLayer);
+    const [x, y] = xy(ang, 122);
+    if (sel) sv('circle', { cx: x, cy: y, r: 15, fill: 'none', stroke: '#EC078D', 'stroke-width': 3 }, phoneLayer);
+    sv('circle', { cx: x, cy: y, r: 9, fill: p.colour, opacity: op, stroke: '#1E1E1C', 'stroke-width': 2 }, phoneLayer);
+    const [tx, ty] = xy(ang, 100);
+    const t = sv('text', { x: tx, y: ty + 4, fill: '#F2F2F0', 'font-size': 12, 'font-weight': 400,
+                           'text-anchor': 'middle', opacity: op }, phoneLayer);
+    t.textContent = p.name;                          // textContent: user input
+  }
+}
+
+function renderSelection(sel) {
+  if (lastState && lastState.select_mode === 'motion') return renderMotionSelection(sel);
+  const b = $('speak'); b.replaceChildren();
+  if (!sel) {
+    b.className = 'speak none'; b.append('Nobody selected yet', el('small', '', 'Double tap next to a calibrated phone'));
+  } else if (sel.id) {
+    b.className = 'speak on';
+    b.append('Speaking: ' + sel.name + (sel.online ? '' : ' (offline)'),
+             el('small', '', 'tap at ' + Math.round(sel.tap_angle) + '°, ' + Math.round(sel.diff) + '° from the phone'));
+  } else {
+    b.className = 'speak none';
+    b.append('No mic - LED only',
+             el('small', '', 'tap at ' + Math.round(sel.tap_angle) + '°' + (sel.nearest
+               ? ', nearest phone ' + sel.nearest + ' is ' + Math.round(sel.nearest_diff) + '° away (zone ±' + (lastState.zone_deg || 60) + '°)'
+               : ', no calibrated phones online')));
+  }
+}
+
+// motion mode: who is live, which rule decided it, and every phone's score for that tap
+const RULES = { motion: 'felt it most', direction: 'motion unclear - nearest learned direction',
+                kept: 'motion unclear - current speaker kept', first: 'first phone to join',
+                none: 'no phone could be chosen' };
+function renderMotionSelection(sel) {
+  const b = $('speak'); b.replaceChildren();
+  if (!sel) {
+    b.className = 'speak none'; b.append('Nobody live yet', el('small', '', 'The first phone to join goes live'));
+    $('felt').replaceChildren(); return;
+  }
+  const x = v => (v == null ? '-' : v.toFixed(1) + '×');
+  let why = RULES[sel.rule] || sel.rule;
+  if (sel.rule === 'motion') why += ': ' + x(sel.best_score) + ' its quiet level' + (sel.second ? ', next ' + sel.second + ' ' + x(sel.second_score) : '');
+  else if (sel.rule === 'direction') why += ' (' + Math.round(sel.diff) + '° away; best motion ' + x(sel.best_score) + (sel.second ? ' vs ' + x(sel.second_score) : '') + ')';
+  else if (sel.rule === 'kept' && sel.best) why += ' (best motion ' + x(sel.best_score) + (sel.second ? ' vs ' + x(sel.second_score) : '') + ')';
+  if (sel.wait_ms != null) why += '  |  decided ' + sel.wait_ms + ' ms after the tap reached the server';
+  b.className = 'speak ' + (sel.id ? 'on' : 'none');
+  b.append(sel.id ? 'Speaking: ' + sel.name + (sel.online ? '' : ' (offline)') : 'No mic - LED only', el('small', '', why));
+
+  const box = $('felt'); box.replaceChildren();
+  if (!sel.scores || !sel.scores.length) return;
+  const need = lastState.win_ratio || 2;
+  box.appendChild(el('div', 'fh', 'How strongly each phone felt tap ' + sel.tap_n + ' (× its own quiet level; a clear win needs ≥ ' + need + '× and ≥ ' + (lastState.lead_ratio || 1.5) + '× the next; ≥ ' + (lastState.lone_ratio || 4) + '× if no other phone can vote):'));
+  const top = Math.max(need * 2, ...sel.scores.map(r => r.score || 0));
+  for (const r of sel.scores) {
+    const line = el('div');
+    line.appendChild(el('span', '', r.name));
+    if (r.score != null) {
+      const bar = el('span', 'fb'); bar.style.width = Math.max(2, 140 * r.score / top) + 'px';
+      if (r.id !== sel.id) bar.style.background = '#55554F';
+      line.appendChild(bar);
+      line.appendChild(el('span', '', r.score.toFixed(1) + '× (' + r.by + (r.lag_ms != null ? ', peak ' + (r.lag_ms >= 0 ? '+' : '') + r.lag_ms + ' ms' : '') + ')'));
+    } else {
+      line.appendChild(el('span', 'fh', '  - ' + r.status));
+    }
+    box.appendChild(line);
+  }
+}
+
+// Hearth's LED mode (a double tap on one of its feet steps to the next)
+const MODE_LABEL = { quiet: 'quiet', confidence: 'confidence width', balance: 'balance', voice: 'voice glow' };
+let modeFlash = null;
+function renderMode(hm, flash) {
+  const b = $('hmode');
+  if (!hm || hm.n == null) { b.classList.add('hidden'); return; }
+  b.textContent = 'Mode ' + hm.n + ' · ' + (MODE_LABEL[hm.name] || hm.name);
+  b.classList.remove('hidden');
+  if (flash) { b.classList.add('flash'); clearTimeout(modeFlash); modeFlash = setTimeout(() => b.classList.remove('flash'), 1800); }
+}
+
+// talk balance: same pie as Hearth shows in mode 3 (join order, anticlockwise from 0 deg = disc A)
+function renderBalance(b) {
+  const svg = $('pie'); svg.replaceChildren();
+  const leg = $('ballegend'); leg.replaceChildren();
+  const phones = (b && b.phones) || [];
+  if (!phones.length) {
+    sv('circle', { cx: 60, cy: 60, r: 44, fill: 'none', stroke: '#33332F', 'stroke-width': 18 }, svg);
+    leg.appendChild(el('div', 'meta', 'Nobody selected yet'));
+    $('balsince').textContent = ''; return;
+  }
+  // same layout as Hearth's ring (server's pie_layout), turned with the table view
+  const byId = new Map(phones.map(p => [p.id, p]));
+  const lay = (b.layout && b.layout.length) ? b.layout : [];
+  for (const it of lay) {
+    const p = byId.get(it.id); if (!p) continue;
+    const a0 = it.start * 15 + viewRot, a1 = (it.start + it.n) * 15 + viewRot;
+    if (it.n >= 24) sv('circle', { cx: 60, cy: 60, r: 44, fill: 'none', stroke: p.colour, 'stroke-width': 18 }, svg);
+    else {
+      const pt = a => [60 + 44 * Math.cos(a * Math.PI / 180), 60 - 44 * Math.sin(a * Math.PI / 180)];
+      const [x0, y0] = pt(a0), [x1, y1] = pt(a1);
+      sv('path', { d: `M ${x0} ${y0} A 44 44 0 ${a1 - a0 > 180 ? 1 : 0} 0 ${x1} ${y1}`, fill: 'none',
+                   stroke: p.colour, 'stroke-width': p.selected ? 22 : 16, opacity: p.selected ? 1 : 0.75 }, svg);
+    }
+  }
+  for (const p of phones) {
+    const line = el('div', p.selected ? 'now' : '');
+    const sw = el('span', 'sw'); sw.style.background = p.colour; line.appendChild(sw);
+    line.append(p.name + '  ' + Math.round(p.share * 100) + '%  (' + fmtTime(Math.round(p.secs)) + ')' +
+                (p.dir == null ? '  · no direction yet' : '') + (p.selected ? '  · speaking' : ''));
+    leg.appendChild(line);
+  }
+  $('balsince').textContent = 'Since ' + clock(b.since) + ' · ' + fmtTime(Math.round(b.total_s)) + ' of selected time. Hearth shows this pie in mode 3, each slice facing its phone where its direction is known.';
+}
+$('balreset').onclick = () => ws && ws.send(JSON.stringify({ type: 'reset_balance' }));
+
+function renderCal(c) {
+  const b = $('calbanner');
+  if (!c) { b.classList.add('hidden'); return; }
+  b.textContent = 'Calibrating ' + c.name + ': ' + c.n + ' / ' + c.need + ' taps  (' + c.remaining_s + ' s left)';
+  b.classList.remove('hidden');
+}
+function drawTable() {
+  const svg = $('table'); svg.replaceChildren();
+  sv('circle', { cx: CX, cy: CY, r: R_RING, fill: 'none', stroke: '#33332F', 'stroke-width': 2 }, svg);
+  for (let d = 0; d < 360; d += 30) {
+    const [x1, y1] = xy(d, R_RING - 6), [x2, y2] = xy(d, R_RING + 6);
+    sv('line', { x1, y1, x2, y2, stroke: '#45453F', 'stroke-width': 1.5 }, svg);
+    if (d % 90 === 0) {
+      const [tx, ty] = xy(d, R_RING + 18);
+      const t = sv('text', { x: tx, y: ty + 4, fill: '#8F8F8D', 'font-size': 11, 'text-anchor': 'middle' }, svg);
+      t.textContent = d + '°';
+    }
+  }
+  sv('circle', { cx: CX, cy: CY, r: R_PUCK, fill: '#262624', stroke: '#55554F', 'stroke-width': 1.5 }, svg);
+  for (const [name, d] of [['A', 0], ['B', 120], ['C', 240]]) {
+    const [x, y] = xy(d, 24);
+    sv('circle', { cx: x, cy: y, r: 9, fill: '#1E1E1C', stroke: '#55554F' }, svg);
+    const t = sv('text', { x, y: y + 4, fill: '#8F8F8D', 'font-size': 10, 'text-anchor': 'middle' }, svg);
+    t.textContent = name;
+  }
+  phoneLayer = sv('g', {}, svg);
+  tapLayer = sv('g', {}, svg);
+  drawPhones();
+  drawTaps(false);
+}
+
+function drawTaps(pulseNewest) {
+  if (!tapLayer) return;
+  tapLayer.replaceChildren();
+  const recent = taps.slice(-8);
+  recent.forEach((t, i) => {
+    const newest = i === recent.length - 1;
+    const op = newest ? 1 : 0.15 + 0.5 * (i / recent.length);
+    const col = t.source === 'sim' ? '#8F8F8D' : '#EC078D';
+    const [x0, y0] = xy(t.angle, R_PUCK), [x1, y1] = xy(t.angle, R_RING);
+    sv('line', { x1: x0, y1: y0, x2: x1, y2: y1, stroke: col, 'stroke-width': newest ? 3 : 2, opacity: op,
+                 'stroke-dasharray': t.kind === 'single' ? '5 5' : 'none' }, tapLayer);
+    sv('circle', { cx: x1, cy: y1, r: newest ? 9 : 6, fill: t.kind === 'single' ? 'none' : col,
+                   stroke: col, 'stroke-width': 2, opacity: op }, tapLayer);
+    if (newest && pulseNewest) sv('circle', { cx: x1, cy: y1, r: 9, fill: 'none', stroke: col, 'stroke-width': 2, class: 'pulse' }, tapLayer);
+  });
+}
+
+function showTapInfo() {
+  const t = taps[taps.length - 1];
+  if (!t) { $('last').textContent = '-'; $('lastsub').textContent = 'no taps yet'; $('taplog').replaceChildren(); return; }
+  $('last').textContent = Math.round(t.angle) + '°';
+  const bits = [t.kind + ' tap', t.source === 'sim' ? 'simulated' : 'Hearth', clock(t.t)];
+  if (t.use === 'calibration') bits.unshift('calibration');
+  if (t.disagree != null) bits.push('taps disagree ' + t.disagree + '°');
+  if (t.bridge_ms != null) bits.push('bridge ' + Math.round(t.bridge_ms) + ' ms');
+  if (t.mode === 2 && t.led_width != null) bits.push('arc ' + (t.led_width <= 450 ? 'narrow' : t.led_width >= 1000 ? 'wide' : 'medium'));
+  $('lastsub').textContent = bits.join('  |  ');
+  const log = $('taplog'); log.replaceChildren();
+  for (const x of taps.slice(-8).reverse()) {
+    const line = el('div', x.source === 'sim' ? 'sim' : '',
+      clock(x.t) + '  ' + String(Math.round(x.angle)).padStart(3) + '°  ' + x.kind.padEnd(6) + ' ' +
+      (x.source === 'sim' ? 'sim   ' : 'Hearth') + (x.use === 'calibration' ? '  cal' : '') +
+      (x.use === 'select' ? '  → ' + (x.selected ? x.selected + ' (' + (x.rule && x.rule !== 'calibration' ? x.rule + (x.sel_diff != null ? ', ' + Math.round(x.sel_diff) + '°' : '') : Math.round(x.sel_diff) + '°') + ')' : 'none') : '') +
+      (x.disagree != null ? '  Δ' + x.disagree + '°' : ''));
+    log.appendChild(line);
+  }
+}
+
+$('table').addEventListener('click', e => {
+  const r = $('table').getBoundingClientRect();
+  const x = (e.clientX - r.left) * 360 / r.width, y = (e.clientY - r.top) * 360 / r.height;
+  let deg = Math.atan2(CY - y, x - CX) * 180 / Math.PI - viewRot;
+  deg = ((deg % 360) + 360) % 360;
+  if (ws && ws.readyState === WebSocket.OPEN)
+    ws.send(JSON.stringify({ type: 'sim_tap', angle: deg, kind: e.shiftKey ? 'single' : 'double' }));
+});
+function rotate(by) { viewRot = by === null ? 0 : ((viewRot + by) % 360 + 360) % 360; store('herd_view_rot', viewRot); drawTable(); if (lastState) renderBalance(lastState.balance); }
+$('rotL').onclick = () => rotate(15);
+$('rotR').onclick = () => rotate(-15);
+$('rot0').onclick = () => rotate(null);
+
+// ---------------------------------------------------------------- QR + phones ----
+function renderQr(s) {
+  if (s.join_url === lastUrl) return;
+  lastUrl = s.join_url;
+  const box = $('qrbox'); box.replaceChildren();
+  if (!s.join_url) {
+    box.appendChild(el('span', 'wait', 'Starting tunnel...'));
+    $('url').textContent = ''; $('hint').textContent = '';
+    return;
+  }
+  const img = el('img'); img.alt = 'QR code to join';
+  img.src = '/qr.svg?u=' + encodeURIComponent(s.join_url);
+  box.appendChild(img);
+  $('url').textContent = s.join_url;
+  const origin = new URL(s.join_url).origin;
+  $('hint').textContent = s.mode === 'local'
+    ? 'Local mode: each phone needs chrome://flags > "Insecure origins treated as secure" = ' + origin
+    : 'Tunnel mode: works on any network, including mobile data. A new tunnel can take ~30 s to become reachable.';
+}
+
+function renderAudio(a) {
+  if (!a) return;
+  for (const [id, r] of micRefs) {
+    const m = a.phones[id];
+    if (!m) continue;
+    const bits = [m.streaming ? (id === a.listening ? 'mic: streaming, live' : 'mic: streaming') : 'mic: not streaming'];
+    if (m.level_db != null) bits.push(Math.round(m.level_db) + ' dBFS');
+    if (m.delay_ms != null) bits.push('delay ' + m.delay_ms + ' ms');
+    if (m.loss_pct != null) bits.push('lost ' + m.loss_pct + '%');
+    if (m.buffer_ms != null) bits.push('buffer ' + m.buffer_ms + ' ms');
+    if (m.underruns) bits.push(m.underruns + ' gaps');
+    if (m.imu_hz != null) bits.push('motion ' + Math.round(m.imu_hz) + ' Hz');
+    r.line.textContent = bits.join('  |  ');
+    const ph = lastState && lastState.phones.find(x => x.id === id);
+    r.line.classList.toggle('nomic', !m.streaming && !!(ph && ph.online));   // red only for a joined phone with no mic
+    r.fill.style.width = (m.streaming && m.level_db != null ? Math.max(0, Math.min(100, (m.level_db + 60) / 60 * 100)) : 0) + '%';
+  }
+  let name = null;
+  if (a.listening && lastState) { const p = lastState.phones.find(x => x.id === a.listening); name = p ? p.name : '?'; }
+  const hap = lastState && lastState.audio_format === 'haptic';
+  $('listen').textContent = !a.recording ? 'No phone audio yet'
+    : (name ? (hap ? name + '\'s voice to the haptics (stone signal, filtered on the phone, 1 kHz)'
+                   : 'Recording ' + name + '\'s mic to listener.wav')
+            : (hap ? 'Haptics quiet (nobody selected)' : 'Recording silence (nobody selected)')) + '  |  ' + a.recording;
+}
+
+// how strongly each phone's motion sensor felt the last real puck tap
+function renderFelt(f) {
+  const box = $('felt'); box.replaceChildren();
+  box.appendChild(el('div', 'fh', 'Felt by phones (tap ' + f.tap + ' at ' + Math.round(f.angle) + '°, ' + f.kind + '):'));
+  const top = Math.max(...f.phones.map(p => p.peak), 0.001);
+  for (const p of f.phones) {
+    const line = el('div');
+    line.appendChild(el('span', '', p.name));
+    const bar = el('span', 'fb'); bar.style.width = Math.max(2, 140 * p.peak / top) + 'px'; line.appendChild(bar);
+    line.appendChild(el('span', '', p.peak.toFixed(2) + ' m/s²' + (p.ratio != null ? '  (×' + p.ratio + ' background)' : '') +
+                              '  |  rotation ' + p.gyro_peak + '°/s'));
+    box.appendChild(line);
+  }
+}
+
+function renderPhones(s) {
+  const list = $('phones'); list.replaceChildren(); micRefs = new Map();
+  const online = s.phones.filter(p => p.online).length;
+  $('count').textContent = '(' + online + ' online / ' + s.phones.length + ')';
+  if (!s.phones.length) { list.appendChild(el('div', 'empty', 'No phones yet - scan the QR code with a phone.')); return; }
+
+  for (const p of s.phones) {
+    const row = el('div', 'phone');
+    const dot = el('div', 'dot'); dot.style.background = p.colour; row.appendChild(dot);
+    const mid = el('div');
+    mid.appendChild(el('div', 'pname', p.name));
+    const bits = [];
+    if (p.online) {
+      bits.push('connected ' + fmtTime(p.connected_s));
+      if (p.rtt_ms != null) bits.push('round trip ' + Math.round(p.rtt_ms) + ' ms');
+      if (p.offset_ms != null) bits.push('clock offset ' + (p.offset_ms >= 0 ? '+' : '') + Math.round(p.offset_ms) + ' ms');
+    }
+    if (p.ua) bits.push(p.ua);
+    mid.appendChild(el('div', 'meta', bits.join('  |  ')));
+    const micLine = el('div', 'meta' + (p.online ? ' nomic' : ''), p.online ? 'mic: no stream yet' : 'mic: -');
+    const bar = el('div', 'mbar'), fill = el('div'); bar.appendChild(fill);
+    micRefs.set(p.id, { line: micLine, fill });
+    mid.appendChild(micLine); mid.appendChild(bar);
+    if (s.select_mode === 'motion') {
+      const st = p.motion ? 'motion sensor: ' + p.motion : '';
+      const dir = p.learned == null ? 'direction not learned yet'
+        : 'learned direction ' + Math.round(p.learned) + '° (from ' + p.learned_n + ' tap' + (p.learned_n === 1 ? '' : 's') + ')';
+      mid.appendChild(el('div', 'meta', [st, dir].filter(Boolean).join('  |  ')));
+    } else {
+      mid.appendChild(el('div', 'meta', p.angle == null ? 'not calibrated'
+        : 'calibrated at ' + Math.round(p.angle) + '° (taps within ' + Math.round(p.cal_spread) + '° of their average)'));
+    }
+    row.appendChild(mid);
+
+    const right = el('div');
+    if (p.angle != null || p.learned != null) {
+      const c = el('button', 'forget', 'clear position');
+      c.onclick = () => ws && ws.send(JSON.stringify({ type: 'clear_cal', id: p.id }));
+      right.appendChild(c);
+    }
+    let label = 'offline', cls = 's-offline';
+    if (p.online && p.stale) { label = 'no response'; cls = 's-stale'; }
+    else if (p.online && !p.visible) { label = 'page hidden'; cls = 's-hidden'; }
+    else if (p.online) { label = 'online'; cls = 's-online'; }
+    right.appendChild(el('span', 'state ' + cls, label));
+    if (!p.online) {
+      const b = el('button', 'forget', 'forget');
+      b.onclick = () => ws && ws.send(JSON.stringify({ type: 'forget', id: p.id }));
+      right.appendChild(b);
+    }
+    row.appendChild(right);
+    list.appendChild(row);
+  }
+  renderAudio(lastAudio);
+}
+
+// ---------------------------------------------------------------- connection ----
+function connect() {
+  ws = new WebSocket('ws://' + location.host + '/ws/dash');
+  ws.onopen = () => { $('conn').textContent = 'server connected'; $('conn').className = ''; };
+  ws.onmessage = e => {
+    let m; try { m = JSON.parse(e.data); } catch (_) { return; }
+    if (m.type === 'state') {
+      $('mode').textContent = (m.mode === 'tunnel' ? 'Tunnel' : 'Local') + ' · ' + (m.select_mode === 'motion' ? 'motion select' : 'calibration');
+      $('mode').className = 'badge' + (m.mode === 'tunnel' ? ' tunnel' : '');
+      $('puck').textContent = m.puck_online ? 'Hearth online' : 'Hearth offline';
+      $('puck').className = 'badge ' + (m.puck_online ? 'on' : 'off');
+      // adopt the server's tap history if we have none (first load / reconnect)
+      if (!taps.length && m.taps && m.taps.length) { taps = m.taps.slice(); drawTaps(false); showTapInfo(); }
+      lastState = m;
+      renderQr(m); renderPhones(m); drawPhones(); renderCal(m.calibrating); renderSelection(m.selection);
+      renderMode(m.hearth_mode, false);
+      renderBalance(m.balance);
+    } else if (m.type === 'gesture') {
+      renderMode({ n: m.mode, name: m.mode_name }, true);
+      $('lastsub').textContent = 'foot ' + m.foot + ' double tap  |  mode ' + m.mode + ': ' + m.mode_name + '  |  ' + clock(m.t);
+    } else if (m.type === 'felt') {
+      if (!lastState || lastState.select_mode !== 'motion') renderFelt(m);
+    } else if (m.type === 'audio') {
+      lastAudio = m; renderAudio(m);
+    } else if (m.type === 'tap') {
+      taps.push(m.tap); if (taps.length > 50) taps.shift();
+      drawTaps(true); showTapInfo();
+    }
+  };
+  ws.onclose = () => {
+    $('conn').textContent = 'server disconnected - retrying...'; $('conn').className = 'down';
+    setTimeout(connect, 2000);
+  };
+}
+drawTable();
+connect();
+</script>
+</body>
+</html>
